@@ -266,7 +266,7 @@ one, send the call from this guide and compare the answer.
 | `pause` and `resume` | The KERNAL clock stopped for the pause. It counted 63 ticks in the next second. |
 | Keys | A program that scans the matrix got D, Space and digits. A wrong name gave 400. |
 | Disks | Mount by body and by path, and remove, work on drive A. |
-| Settings | A change applied immediately and stayed after a reset. |
+| Settings | A change applied immediately and stayed after a reset. Two categories were saved to flash and read back. We did not turn the power off. |
 | JiffyDOS 6.01 and the 1541-II ROM | Both were active after a reboot, before the settings were saved. A load of 25400 bytes took 11.5 s. With the Commodore ROMs it took 64.7 s. All bytes were correct. A CIA clock in the C64 measured the time. |
 | `load_prg` | The machine loaded a program and showed `READY.` We did not examine the program. |
 
@@ -274,7 +274,7 @@ The owner reports that the joystick calls, the video stream and the audio stream
 work on the same machine. Claude did not measure them.
 
 Some subjects come from the description only. They are the mouse, cartridges,
-and SID and MOD files. They are also the password and the calls that save settings. Test a call before a project depends on it.
+and SID and MOD files. They are also the password and `configs:reset_to_default`. Test a call before a project depends on it.
 
 ## Report a result
 
