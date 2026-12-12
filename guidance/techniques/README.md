@@ -12,6 +12,7 @@ time. Each guide ends with its sources and open questions.
 | Play soft and loud notes on one voice | [Note loudness](note-loudness.md) | NTSC and PAL VICE sound checks and an envelope trial on a C64 Ultimate. A control without preparation fails. The owner preferred the `bright` variant. |
 | Play more notes than there are voices | [Voice sharing](voice-sharing.md) | NTSC and PAL VICE checks on one SID, with a simpler rule for comparison. A piano project with 24 voices, also on a C64 Ultimate. |
 | Play music on one SID or eight | [SID music](sid-music.md) | NTSC and PAL VICE checks for registers, note times and pitch on one SID. A register trial on a C64 Ultimate separated eight SIDs. The owner listened to the expressive piano on eight SIDs. |
+| Load from disk while music or a game continues | [Load while busy](load-while-busy.md) | NTSC and PAL VICE checks of the KERNAL calls with the message of the drive. Trials with files on a C64 Ultimate, where the simple method stops for 152 ms. No trial on a Commodore 1541. |
 
 ## How guides get here
 

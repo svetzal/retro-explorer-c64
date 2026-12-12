@@ -1,0 +1,39 @@
+# Settings for scripts/c64.py. Paths are relative to this folder.
+source = "main.asm"
+
+# The first target is the default. Copy each table from the target tables in
+# guidance/starter/toolchain.md. scripts/c64.py checks the ROMs against
+# firmware.json before launch, and checks the chips that VICE reports.
+[targets.c64-ntsc]
+model = "ntsc"                    # VICE -model: C64 NTSC
+video = "ntsc"
+vicii = "6567"
+sid = "6581"
+ram_kib = 64
+kernal = "kernal-901227-03.bin"
+basic = "basic-901226-01.bin"
+chargen = "chargen-901225-01.bin"
+
+[targets.c64-pal]
+model = "c64"                     # VICE -model: C64 PAL
+video = "pal"
+vicii = "6569"
+sid = "6581"
+ram_kib = 64
+kernal = "kernal-901227-03.bin"
+basic = "basic-901226-01.bin"
+chargen = "chargen-901225-01.bin"
+
+# VICE has no disk in its drive here. The main build must find the error.
+[check]
+checkpoint = "step"
+hit = 100                         # 2 s of events
+cycle_limit = 60_000_000
+
+# Read the status message of the drive in place of a file. It needs no disk.
+[variants.status]
+defines = ["STATUS_ONLY:=1"]
+
+# For comparison: take a byte in each pass, also when the drive is not ready. It needs a disk.
+[variants.blocking]
+defines = ["POLITE:=0"]

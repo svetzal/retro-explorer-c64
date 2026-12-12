@@ -36,6 +36,7 @@ Each example README gives the commands for that example.
 | Keep steady time during slow work | [Steady time](steady-time/README.md) | C64 NTSC, C64 PAL | Two linked timers give a clock of 1 ms. Timing check, with the flag of one timer for comparison. |
 | Play more notes than there are voices | [Voice sharing](voice-sharing/README.md) | C64 NTSC, C64 PAL | An early choice of the quietest voice, with voices in turn for comparison. Check of each voice and time. |
 | Play voices on eight SIDs | [Multi SID](multi-sid/README.md) | C64 NTSC, C64 PAL, C64 Ultimate trial | A search for the separate chips and 24 voices. VICE checks one chip and two register layouts of eight. |
+| Load a file while the program works | [Load while busy](load-while-busy/README.md) | C64 NTSC, C64 PAL, C64 Ultimate trial | One byte at a time from a 1541, only when the drive is ready. VICE checks the calls without a disk. A blocking variant for comparison. |
 
 A result on one emulator configuration does not establish another model or
 physical hardware. Each example names its own targets and the procedure that

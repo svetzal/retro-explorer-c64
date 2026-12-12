@@ -146,7 +146,8 @@ The player works as follows:
 
 The drive is slow. The longest score needs 98 seconds to load. But the music needs fewer
 bytes each second than the drive sends. So a piece starts after its first 256 bytes, and
-the rest comes during the music.
+the rest comes during the music. The guide
+[load while busy](../../guidance/techniques/load-while-busy.md) explains the method.
 
 - **One byte at a time.** The KERNAL routine ACPTR takes one byte (c64-prg, PDF 293). The
   program calls it only when no event is due in the next 4 ms.
