@@ -98,6 +98,10 @@ plan gives each note two voices: a mellow one and a bright one. Two strikes then
 set the loudness and the colour of 12 notes. This is a proposal. Nobody has
 tested it.
 
+A voice needs about 40 ms of preparation, so a fast repeat must use another voice.
+The expressive piano reads its score 60 ms early and reserves a voice for each
+note. In its model, 24 voices are enough for each note of four piano pieces.
+
 ## Set up eight SIDs on a C64 Ultimate
 
 The C64 Ultimate has two SIDs in its FPGA, named UltiSID 1 and UltiSID 2. The
@@ -148,6 +152,13 @@ A program cannot assume the settings. Count the chips that are separate:
    of oscillator 3 (PRG, PDF 488).
 4. The chip is separate when its oscillator moves and no lower one moves.
 
+The multi SID example searches only the page at `$D400`. With the maker's layout,
+some chips are in the page at `$D500`. The
+[expressive piano](../../projects/expressive-piano/README.md) tests all 32
+addresses from `$D400` to `$D7E0`, so it accepts each layout. On Stacey's C64
+Ultimate it found the eight chips of the split `1/4 (A7,A8)`. UltiSID 1 was at
+`$D400` and UltiSID 2 was at `$D420`.
+
 Clear all registers after the count. Then give notes only to the chips that you
 found. Without the count, notes for eight chips overwrite each other on one SID.
 
@@ -186,13 +197,12 @@ These are register results. They do not show how the music sounds.
 
 ## Open questions
 
-- **Sound on the C64 Ultimate.** Nobody has reported a listening test. Eight
-  SIDs at full volume can overload the output. Listen for distortion when the
-  eighth entry joins, then compare with a lower chip volume.
+- **Eight loud chips.** Stacey listened to the expressive piano on eight SIDs and
+  reported that the playback worked well. Nobody has reported on the multi SID
+  example, where all chips play at a higher level. Listen for distortion when the
+  eighth entry joins. Then compare with a lower chip volume.
 - **A check with eight SIDs.** The starter cannot give VICE more than one SID or
   record sound from the C64 Ultimate. A check needs one of these abilities.
 - **Differences between a 6581, an 8580 and an UltiSID.** The filter and the
   envelope can differ. The examples do not use the filter. Compare recordings of
   the same notes before you design an instrument.
-- **Fast repeated notes.** A voice needs about 40 ms of preparation. Use another
-  voice for a fast repeat. Nobody has tested this with a piano score.

@@ -1,0 +1,42 @@
+# Settings for scripts/c64.py. Paths are relative to this folder.
+source = "main.asm"
+
+# The first target is the default. Copy each table from the target tables in
+# guidance/starter/toolchain.md. scripts/c64.py checks the ROMs against
+# firmware.json before launch, and checks the chips that VICE reports.
+[targets.c64-ntsc]
+model = "ntsc"                    # VICE -model: C64 NTSC
+video = "ntsc"
+vicii = "6567"
+sid = "6581"
+ram_kib = 64
+kernal = "kernal-901227-03.bin"
+basic = "basic-901226-01.bin"
+chargen = "chargen-901225-01.bin"
+
+[targets.c64-pal]
+model = "c64"                     # VICE -model: C64 PAL
+video = "pal"
+vicii = "6569"
+sid = "6581"
+ram_kib = 64
+kernal = "kernal-901227-03.bin"
+basic = "basic-901226-01.bin"
+chargen = "chargen-901225-01.bin"
+
+[check]
+checkpoint = "struck"
+hit = 240                         # strikes
+unreachable = ["early+1"]         # mid-instruction: must never execute
+cycle_limit = 90_000_000
+
+# For the check only: each layout of eight chips. The registers are in RAM. VICE has one SID here.
+[variants.eight-in-ram]
+defines = ["SID:=$c000", "ASSUME:=8"]
+
+[variants.bach-in-ram]
+defines = ["SID:=$c000", "ASSUME:=8", "SPLIT_A8:=1", "FIRST:=2"]
+
+# For the check only: press key 2 at the hundredth strike.
+[variants.next]
+defines = ["SID:=$c000", "ASSUME:=8", "TEST_NEXT:=2"]

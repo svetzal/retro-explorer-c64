@@ -99,6 +99,12 @@ the highest level to zero in about 1.5 s (PRG, PDF 485). The fall becomes slower
 at low levels, like an exponential curve (reSID, class comment). A piano holds low
 notes longer than high notes. Use a slower rate for low notes.
 
+A piano note falls fast at first and slowly later. You can write a slower release
+during the note. The change to a slower rate has no delay, because the counter is
+still below the new period. The change to a faster rate can wait up to 33 ms. The
+[expressive piano](../../projects/expressive-piano/README.md#the-piano-settings)
+gives two rates for each octave, fitted to recordings of a piano.
+
 ## Make loud notes brighter
 
 A piano note is also brighter when it is louder. The `bright` variant of the
@@ -144,11 +150,10 @@ person hears.
 
 ## Open questions
 
-- **Listening.** Nobody has reported how the three variants sound. Compare them
-  on a C64 Ultimate and on a real 6581 or 8580.
+- **Listening.** On 2026-12-12 Stacey compared the variants and reported that
+  `bright` sounds more like a piano. Nobody has compared them on a real 6581 or
+  8580.
 - **Loudness on a real 6581.** Its converters are not exactly linear. A recording
   of the scale from a real chip would show the difference.
 - **Clicks.** A strike rises in less than 2.5 ms. A loud note can have a hard
   start. Compare attack 1, which rises one level each 32 cycles.
-- **Decay of a real piano note.** The fall is fast at first and slow later. One
-  release rate cannot do this exactly. Test a change of rate during the note.

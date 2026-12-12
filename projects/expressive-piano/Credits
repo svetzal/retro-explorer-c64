@@ -1,0 +1,29 @@
+Expressive piano for the C64 Ultimate
+Adapted from the Amiga player at https://github.com/svetzal/amiga-llm (EXP-004)
+
+THE PERFORMANCES
+
+Google LLC (Magenta) published the MAESTRO dataset v3.0.0. The MIDI recordings
+come from the International Piano-e-Competition. They use Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0). The files in scores/
+and a program that contains them use the same licence. Not for commercial use.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+https://magenta.tensorflow.org/datasets/maestro
+
+EXP-004 converted the notes, velocities and sustain pedal events to scores.
+
+1. Chopin, Nocturne Op. 9 No. 2
+   2011/MIDI-Unprocessed_06_R3_2011_MID--AUDIO_R3-D3_05_Track05_wav.midi
+2. Chopin, Nocturne in C-sharp minor, Op. posth.
+   2014/MIDI-UNPROCESSED_04-05_R1_2014_MID--AUDIO_05_R1_2014_wav--6.midi
+3. Bach, Prelude and Fugue in C major, BWV 846
+   2014/MIDI-UNPROCESSED_16-18_R1_2014_MID--AUDIO_16_R1_2014_wav--1.midi
+4. Debussy, Des pas sur la neige
+   2018/MIDI-Unprocessed_Recital16_MID--AUDIO_16_R1_2018_wav--3.midi
+
+THE PIANO
+
+Alexander Holm recorded a Yamaha C5 for Salamander Grand Piano V3 (2016-12-09),
+CC BY 3.0. This project contains no samples. It uses the decay and the level of
+the recordings to set the SID envelopes.
+https://creativecommons.org/licenses/by/3.0/
