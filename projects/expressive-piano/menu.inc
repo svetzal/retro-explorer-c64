@@ -130,7 +130,7 @@ line_hi .for n = 0, n <= MOST, n += 1
 
 ; --- Keys 1 to 9 and 0 select a piece. Space stops. D reads another disk. Columns and
 ; rows: PDF 113, 347-348, and the key coordinates of VICE 3.10, C64/gtk3_sym.vkm.
-scan    ldy #size(columns)-1
+scan    ldy #rows-columns-1     ; size(columns) would leave out D
 -       lda columns,y
         sta $dc00
         lda $dc01
