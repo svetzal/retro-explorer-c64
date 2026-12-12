@@ -35,10 +35,10 @@ def expected_frame(chargen):
                 for x in range(8):
                     if byte << x & 128:
                         frame[8 * row + line, 8 * at + x] = colour
-    frame[13 * 8 + 5 : 13 * 8 + 7] = RED  # the felt
+    frame[14 * 8 + 5 : 14 * 8 + 7] = RED  # the felt
     colours = np.array([BLACK, WHITE, ORANGE, YELLOW])
     upper, lower = MODEL["keyboard"](STATES)
-    frame[14 * 8 : 18 * 8] = np.repeat(colours[upper], 2)
+    frame[15 * 8 : 18 * 8] = np.repeat(colours[upper], 2)
     frame[18 * 8 : 20 * 8] = np.repeat(colours[lower], 2)
     frame[21 * 8 : 22 * 8, 3 * 8 : 4 * 8] = ORANGE
     frame[21 * 8 : 22 * 8, 18 * 8 : 19 * 8] = YELLOW

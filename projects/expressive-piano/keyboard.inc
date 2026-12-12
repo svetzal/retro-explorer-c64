@@ -19,8 +19,8 @@ BAR     = 112                   ; nine characters, filled from 0 to 8 lines
 HELD_MARK = 121
 RING_MARK = 122
 FELT    = 123
-FELT_ROW = 13
-UPPER_ROWS = 4
+FELT_ROW = 14
+UPPER_ROWS = 3
 LOWER_ROWS = 2
 LEGEND_ROW = 21
 
@@ -62,7 +62,7 @@ set_screen
 -       lda #1                  ; a white title
         sta COLOURS+40*1,x
         lda #5                  ; green bars
-        .for row = 10, row < 13, row += 1
+        .for row = FELT_ROW-3, row < FELT_ROW, row += 1
         sta COLOURS+40*row,x
         .endfor
         lda #2                  ; red felt above the keys

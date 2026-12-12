@@ -17,7 +17,7 @@ PAUSE   = 300                   ; ticks between two pieces
 PIECES  = 4
 VOICES  = 24
 MIDDLE_C = 39                   ; key 0 is A0
-BARS    = SCREEN+40*10+8        ; three rows of the screen
+BARS    = SCREEN+40*(FELT_ROW-3)+8        ; three rows of the screen
 
 ; Zero page. The KERNAL does not run after the start.
         .virtual $02
