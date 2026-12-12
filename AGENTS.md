@@ -106,6 +106,8 @@ not write code that depends on it.
 - Writing or changing guidance: [the rules for guidance](guidance/AGENTS.md).
 - Building, launching, recording or measuring:
   [the toolchain guide](guidance/starter/toolchain.md).
+- Using a C64 Ultimate over the network:
+  [the C64 Ultimate guide](guidance/starter/c64-ultimate.md).
 - Changing tools or specs under `scripts/`: [the rules for scripts](scripts/AGENTS.md)
   and [Python tools](guidance/starter/python.md).
 - Finding, converting or citing a source:

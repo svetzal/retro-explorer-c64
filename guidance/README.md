@@ -19,6 +19,7 @@ work.
 
 - [Set up manually or recover a first run](starter/setup.md).
 - [Build programs and launch with verified firmware](starter/toolchain.md).
+- [Run and measure on a C64 Ultimate over the network](starter/c64-ultimate.md).
 - [Establish a target and check C64 behaviour](starter/development.md).
 - [Work on host scripts and prepare the full suite](starter/python.md).
 - [Find source pages and cite evidence](starter/references.md).

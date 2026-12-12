@@ -182,8 +182,8 @@ The sound chip is part of the contract. To use the 8580 SID, set
 `sid = "8580"` and record it in the contract. A check of the template with
 `sid = "8580"` passed: VICE reported the 8580. No example uses the 8580.
 
-The C64 Ultimate is a possible future target. The starter does not support
-it, and no check covers it.
+The C64 Ultimate is not a target of `scripts/c64.py`, and no check covers it. To
+run a program on one, read [the C64 Ultimate guide](c64-ultimate.md).
 
 ## Project settings
 

@@ -17,13 +17,15 @@ ignored `local/` and `build/` folders and the prepared `.venv`.
   better one. Record the controls and measurements that VICE gives in
   [the evidence the tools collect](guidance/starter/toolchain.md#evidence-the-tools-collect),
   each with a check that has a failure control.
-- **The C64 Ultimate as a physical target.** The owner has a C64 Ultimate.
-  They describe an API in its FPGA that can write and read memory, capture the
-  screen and reboot the machine. That API could let the agent run and measure
-  a program on physical hardware. Nobody has integrated or checked it in this
-  starter. An integration belongs under `scripts/`, as
-  [the rules for scripts](scripts/AGENTS.md) describe. Each result must name
-  the device. A result from it does not establish behaviour on every C64.
+- **The C64 Ultimate as a physical target.** The machine has an API that can run
+  a program, read and write memory and press keys. It can also send its picture
+  and sound.
+  [The C64 Ultimate guide](guidance/starter/c64-ultimate.md) describes its use
+  with `curl`, and says which calls are tested. No tool in `scripts/` uses it
+  yet, so no check repeats a result on the machine. An integration belongs under
+  `scripts/`, as [the rules for scripts](scripts/AGENTS.md) describe. Each result
+  must name the device. A result from it does not establish behaviour on every
+  C64.
 - **Technique guides.** There are none yet. The first guides come from labs
   and BUILD work, as the [technique index](guidance/techniques/README.md)
   describes. Do not write guides ahead of a concrete need.

@@ -101,6 +101,32 @@
     }
   },
   {
+    "id": "ultimate-openapi",
+    "kind": "web",
+    "title": "Ultimate 64 REST API, OpenAPI description",
+    "citation": "Gideon Zweijtzer, 1541ultimate, GitHub commit of 2026-12-12.",
+    "accessed": "2026-12-12",
+    "notes": "Each network call with its arguments, answers and effects. A machine with firmware 1.2.1 serves its own copy at /openapi.yaml. That copy has a few differences.",
+    "url": "https://github.com/GideonZ/1541ultimate/blob/dc4ca52849f9c0ee1d402605996e6916d382e18e/doc/api/rest_api_openapi_u64.yaml",
+    "content": {
+      "format": "txt",
+      "url": "https://raw.githubusercontent.com/GideonZ/1541ultimate/dc4ca52849f9c0ee1d402605996e6916d382e18e/doc/api/rest_api_openapi_u64.yaml"
+    }
+  },
+  {
+    "id": "ultimate-data-streams",
+    "kind": "web",
+    "title": "Data Streams",
+    "citation": "Gideon Zweijtzer, 1541u-documentation, GitHub commit of 2020-03-29.",
+    "accessed": "2026-12-12",
+    "notes": "The UDP packets of the video, audio and debug streams.",
+    "url": "https://github.com/GideonZ/1541u-documentation/blob/80bec8f87091064ea6920bc9e8c6854b64518a37/data_streams.rst",
+    "content": {
+      "format": "txt",
+      "url": "https://raw.githubusercontent.com/GideonZ/1541u-documentation/80bec8f87091064ea6920bc9e8c6854b64518a37/data_streams.rst"
+    }
+  },
+  {
     "id": "resid-envelope",
     "kind": "web",
     "title": "reSID envelope generator, envelope.h and envelope.cc",

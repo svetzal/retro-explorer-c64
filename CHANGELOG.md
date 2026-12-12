@@ -10,6 +10,17 @@ ends. [The system guide](guidance/starter/system.md) gives the procedure.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-12
+
+### Added
+
+- A guide for a C64 Ultimate on your network:
+  `guidance/starter/c64-ultimate.md`. It tells you how to turn on the network
+  service, and how to send programs, disks, keys and settings. It says which calls
+  are tested and how to keep the machine safe.
+- Two references for `setup.py --resource`: `ultimate-openapi` and
+  `ultimate-data-streams`.
+
 ## [0.3.0] - 2026-11-24
 
 ### Added
