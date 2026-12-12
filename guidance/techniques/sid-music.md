@@ -79,6 +79,11 @@ example fails when you remove that `SEI`.
 flag there, and the player then takes it as the first tick. Without this read,
 the sound check of the multi SID example failed in 2 of 8 NTSC runs.
 
+**Use two linked timers when the program can work for longer than one tick.** The
+flag holds only one tick. The
+[steady time example](../../examples/steady-time/README.md) shows a clock that
+continues without code.
+
 ## Plan for expression
 
 A voice has no volume register. Use a timed strike to give each note its own
@@ -100,7 +105,7 @@ tested it.
 
 A voice needs about 40 ms of preparation, so a fast repeat must use another voice.
 The expressive piano reads its score 60 ms early and reserves a voice for each
-note. In its model, 24 voices are enough for each note of four piano pieces.
+note. Read [voice sharing](voice-sharing.md) for this method.
 
 ## Set up eight SIDs on a C64 Ultimate
 
@@ -129,10 +134,11 @@ addresses:
 | 1, 2, 3, 4 | `$D400`, `$D420`, `$D440`, `$D460` | UltiSID 1 |
 | 5, 6, 7, 8 | `$D480`, `$D4A0`, `$D4C0`, `$D4E0` | UltiSID 2 |
 
-We prefer this layout because one page holds all the registers. The offset of a
+This layout is simple because one page holds all the registers. The offset of a
 voice is `32 * chip + 7 * voice`. Thus `STA $D400,Y` reaches all 24 voices. The
 maker's guide uses the split `1/4 (A7,A8)`, with addresses from `$D400` to
-`$D5A0`. That layout needs more than one page.
+`$D5A0`. That layout needs more than one page, so use 16-bit addresses. The multi
+SID example accepts both.
 
 The machine has a volume and a pan position for each UltiSID, not for each part
 (`u64_config.cc`). To hear the two groups apart, set `Pan UltiSID 1` to the left
@@ -152,12 +158,14 @@ A program cannot assume the settings. Count the chips that are separate:
    of oscillator 3 (PRG, PDF 488).
 4. The chip is separate when its oscillator moves and no lower one moves.
 
-The multi SID example searches only the page at `$D400`. With the maker's layout,
-some chips are in the page at `$D500`. The
-[expressive piano](../../projects/expressive-piano/README.md) tests all 32
-addresses from `$D400` to `$D7E0`, so it accepts each layout. On Stacey's C64
-Ultimate it found the eight chips of the split `1/4 (A7,A8)`. UltiSID 1 was at
+Test all 32 places from `$D400` to `$D7E0`. The maker's layout uses the page at
+`$D500` too, so a search of one page is not enough. Keep the 16-bit address of each
+chip that you find. The multi SID example does this. On 2026-12-12, it found eight
+chips on Stacey's C64 Ultimate with the split `1/4 (A7,A8)`. UltiSID 1 was at
 `$D400` and UltiSID 2 was at `$D420`.
+
+If no oscillator answers, use one chip at `$D400`. VICE 3.10 gives values without
+meaning for `$D41B` when sound is off.
 
 Clear all registers after the count. Then give notes only to the chips that you
 found. Without the count, notes for eight chips overwrite each other on one SID.
@@ -175,7 +183,7 @@ With VICE 3.10, each gate change of the SID tune was less than 250 cycles from
 its tick. The notes of the first bar were less than 1 cent from equal
 temperament. The starter runs VICE with one SID. The multi SID check proves the
 count of one. It also writes the registers of eight chips to RAM and compares
-that layout.
+the layouts of two range splits.
 
 **C64 Ultimate.** Claude measured Stacey's machine over the network on
 2026-12-12. It reports `C64 Ultimate (V1.49) 1.1.0`. It was in NTSC mode with

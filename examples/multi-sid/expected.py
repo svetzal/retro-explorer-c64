@@ -4,7 +4,7 @@ Sources: c64-prg PDF 480-487 (registers) and 481 (pitch). The clocks are from ba
 """
 
 CLOCKS = {"c64-ntsc": 1022700, "c64-pal": 985248}
-CHIPS = {"main": 1, "eight-in-ram": 8}  # VICE has one SID in this starter
+CHIPS = {"main": 1, "eight-in-ram": 8, "two-pages-in-ram": 8}  # VICE has one SID in this starter
 TICKS = 1600  # [check] hit
 BAR, GAP = 192, 6
 VOICES = ((0, 0x40, 0x60), (12, 0x10, 0x40), (-12, 0x10, 0x60))  # semitones, wave, sustain
@@ -51,10 +51,14 @@ def verify_state(state, target, variant):
     if variant == "main":
         actual, expected = state.io[0x400:0x419], chip_registers(0, target)[:25]
     else:
-        actual = state.ram[0x4000:0x4100]
-        expected = b"".join(chip_registers(chip, target) for chip in range(8))
-    for address, (found, wanted) in enumerate(zip(actual, expected, strict=True)):
-        assert found == wanted, f"register ${address:02X} holds ${found:02X}, not ${wanted:02X}"
+        places = [32 * chip for chip in range(8)]
+        if variant == "two-pages-in-ram":
+            places = [0x000, 0x020, 0x080, 0x0A0, 0x100, 0x120, 0x180, 0x1A0]
+        actual = b"".join(state.ram[0x4000 + place : 0x4019 + place] for place in places)
+        expected = b"".join(chip_registers(chip, target)[:25] for chip in range(8))
+    for at, (found, wanted) in enumerate(zip(actual, expected, strict=True)):
+        place = f"chip {at // 25} register {at % 25}"
+        assert found == wanted, f"{place} holds ${found:02X}, not ${wanted:02X}"
     return f"registers of {CHIPS[variant]} chip(s) match the score after 16 seconds"
 
 

@@ -75,7 +75,8 @@ sound and the scores.
   each note and silences it. The
   [note loudness guide](../../guidance/techniques/note-loudness.md#prepare-the-voice)
   explains why a voice needs this time.
-- **Choice of a voice.** A note takes the quietest voice. Notes below middle C
+- **Choice of a voice.** A note takes the quietest voice, as
+  [voice sharing](../../guidance/techniques/voice-sharing.md) describes. Notes below middle C
   prefer the left UltiSID and other notes prefer the right one. The other side
   must be 6 dB quieter. This is an agent choice.
 - **Pedal.** A released key sounds on while the pedal is down. A damper then stops

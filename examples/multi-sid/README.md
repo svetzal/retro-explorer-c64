@@ -1,6 +1,6 @@
 # Play voices on eight SIDs
 
-This example counts the SIDs of a C64 Ultimate and plays three voices on each
+This example finds the SIDs of a C64 Ultimate and plays three voices on each
 one. The chips play "Frère Jacques" as a round. Each chip starts one bar after
 the chip before it. The example does not show how to balance or filter the chips.
 
@@ -14,7 +14,10 @@ the chip before it. The example does not show how to balance or filter the chips
 
 The second row is a proposal that we did not test.
 
-For eight SIDs, set these values in the `SID Addressing` settings of the C64
+The program accepts each layout of the chips from `$D400` to `$D7E0`. The maker's
+layout, with the split `1/4 (A7,A8)`, also gives eight SIDs.
+
+If your machine does not have eight SIDs yet, set these values in the `SID Addressing` settings of the C64
 Ultimate. Write down your own values first.
 
 | Setting | Value |
@@ -27,9 +30,12 @@ Ultimate. Write down your own values first.
 
 [main.asm](main.asm) has two marked parts:
 
-1. Count the separate chips, from `$D400` up in steps of 32 bytes.
-2. Set up each voice through one index register. The offset is
-   `32 * chip + 7 * voice`.
+1. Find the separate chips in the 32 places from `$D400` to `$D7E0`.
+2. Make a table with the 16-bit address of each voice. The address is the address
+   of the chip plus `7 * voice`. The player then uses `STA (pointer),Y`.
+
+If all chips are in one page, `STA $D400,X` is faster. The example uses pointers
+because the maker's layout needs two pages.
 
 The player, the tune and the text are context. The
 [SID tune](../sid-tune/README.md) explains the player. The `SEI` after the text
@@ -72,8 +78,9 @@ uv run python scripts/c64.py check examples/multi-sid --audio
 
 VICE has one SID in this starter. The `main` variant checks the count of one, the
 registers and the time of each note. The `eight-in-ram` variant is only for the
-check. It writes the registers of eight chips to RAM and compares all 256 bytes.
-It fails when one voice offset is wrong.
+check. It writes the registers of eight chips to RAM and compares them. The
+`two-pages-in-ram` variant does the same with the maker's layout. Both fail when
+one voice address is wrong.
 
 The check does not prove eight SIDs. The
 [SID music guide](../../guidance/techniques/sid-music.md#evidence) gives the

@@ -30,6 +30,10 @@ hit = 1600                        # 16 s of music: all eight entries play
 cycle_limit = 22_000_000
 screen = 0x0400
 
-# For the check only: VICE has one SID here, so write the eight chips to RAM.
+# For the check only: VICE has one SID here, so write the eight chips to RAM. The two
+# variants have the places of the range splits 1/4 (A5,A6) and 1/4 (A7,A8).
 [variants.eight-in-ram]
 defines = ["SID:=$4000", "ASSUME:=8"]
+
+[variants.two-pages-in-ram]
+defines = ["SID:=$4000", "ASSUME:=8", "SPLIT_A8:=1"]
