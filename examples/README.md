@@ -31,6 +31,8 @@ Each example README gives the commands for that example.
 | Read held keys | [Keyboard scan](held-keys/README.md) | C64 NTSC | Independent movement and fire keys. Manual combination test and automated idle display check. |
 | Move three sprites over a fixed arena | [Sprite motion](sprite-motion/README.md) | C64 NTSC | Diagonal pixel movement, a ninth-bit crossing and a timing check. |
 | Draw eight overlapping grunts | [Crowd rendering](crowd-rendering/README.md) | C64 NTSC | Character graphics with sprite actors, overlap checks and update timing. |
+| Play a tune on one SID | [SID tune](sid-tune/README.md) | C64 NTSC, C64 PAL | Three voices, a 10 ms tick and three waveforms. Register, note timing and pitch checks. |
+| Play voices on eight SIDs | [Multi SID](multi-sid/README.md) | C64 NTSC, C64 PAL, C64 Ultimate trial | A count of the separate chips and 24 voices. VICE checks one chip and the register layout of eight. |
 
 A result on one emulator configuration does not establish another model or
 physical hardware. Each example names its own targets and the procedure that

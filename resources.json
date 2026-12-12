@@ -60,5 +60,44 @@
       "format": "txt",
       "url": "https://raw.githubusercontent.com/cadaver/c64gameframework/c634f6fa7004cc5bfb14df14dee6f9fa3fe20b1b/sprite.s"
     }
+  },
+  {
+    "id": "ultimate-u64-config",
+    "kind": "web",
+    "title": "1541ultimate firmware, software/u64/u64_config.cc",
+    "citation": "Gideon Zweijtzer, GitHub commit of 2026-12-12.",
+    "accessed": "2026-12-12",
+    "notes": "The firmware source of the Ultimate 64 family. It lists the SID Addressing settings and shows how base addresses, range splits and mirrors select a SID.",
+    "url": "https://github.com/GideonZ/1541ultimate/blob/dc4ca52849f9c0ee1d402605996e6916d382e18e/software/u64/u64_config.cc",
+    "content": {
+      "format": "txt",
+      "url": "https://raw.githubusercontent.com/GideonZ/1541ultimate/dc4ca52849f9c0ee1d402605996e6916d382e18e/software/u64/u64_config.cc"
+    }
+  },
+  {
+    "id": "ultimate-multi-sid",
+    "kind": "web",
+    "title": "Setting up the MultiSID configuration on the Ultimate 64",
+    "citation": "Gideon Zweijtzer, 1541u-documentation, GitHub commit of 2026-12-05.",
+    "accessed": "2026-12-12",
+    "notes": "The maker's steps for four or eight SIDs with the UltiSID range split.",
+    "url": "https://github.com/GideonZ/1541u-documentation/blob/f38dc1b9f3a9f1c30be104edb37211da02f054e5/config/multi_sid.rst",
+    "content": {
+      "format": "txt",
+      "url": "https://raw.githubusercontent.com/GideonZ/1541u-documentation/f38dc1b9f3a9f1c30be104edb37211da02f054e5/config/multi_sid.rst"
+    }
+  },
+  {
+    "id": "ultimate-rest-api",
+    "kind": "web",
+    "title": "Ultimate REST API calls",
+    "citation": "Gideon Zweijtzer, 1541u-documentation, GitHub commit of 2026-12-05.",
+    "accessed": "2026-12-12",
+    "notes": "The network calls that run a program, read memory and change settings.",
+    "url": "https://github.com/GideonZ/1541u-documentation/blob/f38dc1b9f3a9f1c30be104edb37211da02f054e5/api/api_calls.rst",
+    "content": {
+      "format": "txt",
+      "url": "https://raw.githubusercontent.com/GideonZ/1541u-documentation/f38dc1b9f3a9f1c30be104edb37211da02f054e5/api/api_calls.rst"
+    }
   }
 ]
