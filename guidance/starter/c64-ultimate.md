@@ -135,6 +135,9 @@ compare the bytes with the expected bytes.
   it, the machine stays stopped.
 - The current memory banks apply. With the KERNAL in view, a read of `$E000`
   gives the ROM and not the RAM below it.
+- Each read stops the CPU for a short time. Do not read memory while the C64
+  uses the disk. A load then stopped after 753 of 25400 bytes and gave no error.
+  Let the program set a flag when it finishes, and wait before you read it.
 - A read of some I/O registers has an effect, such as the interrupt flags of a
   CIA. Do not read the I/O area while your program uses it.
 
@@ -200,6 +203,36 @@ device removes it, unless you save it to flash.
 A project must not depend on the settings of one machine. Supply a `.cfg` file
 with the program, or make the program find its hardware.
 
+### Install a different KERNAL or drive ROM
+
+The owner must supply the ROM files. JiffyDOS is a commercial product. Never put
+its files in Git. For the fast protocol, the C64 and the drive must both have
+JiffyDOS.
+
+1. Use a KERNAL file of 8192 bytes, and a 1541 ROM file of 16384 bytes. Do not use
+   the `.prg` version of a KERNAL. For JiffyDOS, use the 1541-II image.
+2. Copy the files to the folder `/Flash/roms/` with FTP. The firmware looks for
+   ROMs only in that folder.
+3. Ask the owner. Then set the file names in these settings:
+
+   ```sh
+   curl -X PUT 'http://<address>/v1/configs/C64%20and%20Cartridge%20Settings/Kernal%20ROM?value=<file>'
+   curl -X PUT 'http://<address>/v1/configs/Drive%20A%20Settings/ROM%20for%201541%20mode?value=<file>'
+   ```
+
+4. Send `PUT machine:reboot`. The machine loads the KERNAL at a reboot.
+5. Read 8192 bytes from `E000` and compare them with the file. `GET drives` shows
+   the ROM of the drive.
+6. If the owner agrees, save the two categories with
+   `PUT configs/<category>:save_to_flash`.
+
+To go back, set `Kernal ROM` to an empty value and the drive ROM to `1541.rom`.
+Then reboot. If the KERNAL file is absent or has the wrong size, the firmware uses
+its own KERNAL (`c64.cc`, `init_system_roms`).
+
+The projects and examples use the Commodore KERNAL. Do not test them with
+JiffyDOS unless their contract names it.
+
 ### Get the picture and the sound
 
 `PUT streams/video:start?ip=<computer>` sends the picture to UDP port 11000 of
@@ -234,14 +267,14 @@ one, send the call from this guide and compare the answer.
 | Keys | A program that scans the matrix got D, Space and digits. A wrong name gave 400. |
 | Disks | Mount by body and by path, and remove, work on drive A. |
 | Settings | A change applied immediately and stayed after a reset. |
+| JiffyDOS 6.01 and the 1541-II ROM | Both were active after a reboot, before the settings were saved. A load of 25400 bytes took 11.5 s. With the Commodore ROMs it took 64.7 s. All bytes were correct. A CIA clock in the C64 measured the time. |
 | `load_prg` | The machine loaded a program and showed `READY.` We did not examine the program. |
 
 The owner reports that the joystick calls, the video stream and the audio stream
 work on the same machine. Claude did not measure them.
 
 Some subjects come from the description only. They are the mouse, cartridges,
-and SID and MOD files. They are also reboot, the password and the calls that
-save settings. Test a call before a project depends on it.
+and SID and MOD files. They are also the password and the calls that save settings. Test a call before a project depends on it.
 
 ## Report a result
 
@@ -258,6 +291,9 @@ Commodore 64. Keep it separate from a VICE result, as
   published copy is in Gideon Zweijtzer, `1541ultimate`, resource
   `ultimate-openapi`. It supplies the limits, the event names and the effects.
 - Gideon Zweijtzer, *Data Streams*, resource `ultimate-data-streams`: the packets.
+- Gideon Zweijtzer, `1541ultimate`, `software/io/c64/c64.cc` and
+  `software/drive/c1541.cc`, <https://github.com/GideonZ/1541ultimate>, read on
+  2026-12-12: the folder and the size of the ROM files.
 - Commodore, *Commodore 64 Ultimate firmware changelog*, 7 November 2026,
   <https://downloads.commodore-international.com/documentation/changelog-1.2.1.txt>,
   read on 2026-12-12: the settings files and the input calls of firmware 1.2.0.

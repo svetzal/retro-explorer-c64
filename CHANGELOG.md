@@ -10,10 +10,17 @@ ends. [The system guide](guidance/starter/system.md) gives the procedure.
 
 ## [Unreleased]
 
+### Added
+
+- The C64 Ultimate guide tells you how to install a KERNAL or drive ROM that you
+  own, such as JiffyDOS, over the network.
+
 ### Changed
 
 - The C64 Ultimate guide now says that the joystick calls and the picture and
   sound streams work. It also gives advice for streams that do not arrive.
+- The guide warns you not to read memory during a disk load. The load can stop too
+  early and give no error.
 
 ## [0.3.1] - 2026-12-12
 
