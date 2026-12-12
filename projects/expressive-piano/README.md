@@ -63,10 +63,20 @@ curl --data-binary @build/projects/expressive-piano/main/main.prg \
 
 ### Play
 
-The screen shows the number of SID chips. Eight chips give the full piano. If the
-screen shows fewer, set them up as
+The screen shows the number of SID chips. Eight chips give the full piano. With the
+default settings of the machine, the screen shows one chip.
+
+`disk/make.py` writes a settings file beside each disk, such as `spain.cfg`. It also
+writes the short version as `piano.prg`, with `piano.cfg`. Copy both files to the same folder
+on a USB stick or an SD card. With firmware 1.2.1, the machine loads the settings when you
+choose `Run Disk` or `Run`. With older firmware, load the CFG file first.
+
+The machine does not load the settings when you send a program or mount a disk with the
+commands above. Then load the CFG file first, or set up the chips as
 [SID music](../../guidance/techniques/sid-music.md#set-up-eight-sids-on-a-c64-ultimate)
-describes. The program finds the chips at each address from `$D400` to `$D7E0`.
+describes. The settings stay after a reset and change the sound of other programs.
+
+The program finds the chips at each address from `$D400` to `$D7E0`.
 If it finds none, it plays on one chip at `$D400`.
 
 | Key | Action |
@@ -292,8 +302,23 @@ of the machine and read its memory during the music:
 - Claude removed a disk during a piece. The program played the notes that it had. Then
   it asked for a disk.
 
-Nobody has yet pressed D on the machine or listened to a complete piece from a disk. No
-one has tried a 1541 drive from Commodore.
+The owner then installed firmware 1.2.1, which set all settings to their defaults. We
+tested the settings file in the RAM disk of the machine:
+
+| Action | SID chips |
+| --- | --- |
+| Run the program without the settings file | 1 |
+| Run `piano.prg` by its path, with `piano.cfg` beside it | 8 |
+| `Run Disk` for `spain.d64` in the menu, with `spain.cfg` beside it | 8 |
+| Mount `spain.d64` by its path | The settings did not change |
+
+The owner reported that the eight chips were perfect. Claude also sent keys through the
+network. D read another disk, found an empty drive and read the next disk. Keys 0, 1, 5,
+6, 9 and Space worked too. The first trial showed that D had no effect, and we corrected
+the program.
+
+Nobody has reported on a complete piece from a disk. No one has tried a 1541 drive from
+Commodore.
 
 ## Credits
 

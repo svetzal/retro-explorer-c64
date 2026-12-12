@@ -1,5 +1,7 @@
 """Write the music disks: the player, a menu, the scores and the credits on each D64.
 
+Each disk, and the short version, has a settings file for the C64 Ultimate with the same name.
+
 Run from the starter folder: uv run python projects/expressive-piano/disk/make.py
 """
 
@@ -79,6 +81,13 @@ def write_disk(c1541: str, name: str, contents: list[tuple[str, bytes]]) -> Path
     return image
 
 
+def build(folder: Path, program: str) -> bytes:
+    """Assemble a project folder and return its program."""
+    command = [sys.executable, "scripts/c64.py", "build", str(folder)]
+    subprocess.run(command, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+    return (ROOT / "build/projects/expressive-piano" / program).read_bytes()
+
+
 def main() -> None:
     sys.path.insert(0, str(ROOT / "scripts"))
     from native import tool_path
@@ -86,12 +95,16 @@ def main() -> None:
     c1541 = tool_path("c1541")
     if not c1541:
         raise SystemExit("c1541 is missing. Run scripts/doctor.py.")
-    build = [sys.executable, "scripts/c64.py", "build", str(PROJECT / "disk")]
-    subprocess.run(build, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
-    program = (ROOT / "build/projects/expressive-piano/disk/main/main.prg").read_bytes()
+    program = build(PROJECT / "disk", "disk/main/main.prg")
+    short = build(PROJECT, "main/main.prg")
+    settings = (PROJECT / "disk/piano.cfg").read_bytes()
     music = tomllib.loads((PROJECT / "disk/disks.toml").read_text())
     OUTPUT.mkdir(parents=True, exist_ok=True)
+    (OUTPUT / "piano.prg").write_bytes(short)
+    (OUTPUT / "piano.cfg").write_bytes(settings)
+    print(OUTPUT / "piano.prg")
     for name, disk in music["disk"].items():
+        (OUTPUT / f"{name}.cfg").write_bytes(settings)
         print(write_disk(c1541, name, files(disk, music["piece"], program)))
 
 

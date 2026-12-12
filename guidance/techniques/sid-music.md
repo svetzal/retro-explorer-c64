@@ -140,6 +140,14 @@ maker's guide uses the split `1/4 (A7,A8)`, with addresses from `$D400` to
 `$D5A0`. That layout needs more than one page, so use 16-bit addresses. The multi
 SID example accepts both.
 
+Put these settings in a CFG file with the program, because a firmware update or
+another program can change them. From firmware 1.2.0, the machine looks for a CFG file with
+the same name in the same folder. It loads that file before it runs the program or disk.
+The source is Commodore, *Commodore 64 Ultimate firmware changelog*, 7 November 2026,
+<https://downloads.commodore-international.com/documentation/changelog-1.2.1.txt>, read
+on 2026-12-12. The [expressive piano](../../projects/expressive-piano/README.md#play)
+has such a file. On firmware 1.2.1, the settings stayed after a reset.
+
 The machine has a volume and a pan position for each UltiSID, not for each part
 (`u64_config.cc`). To hear the two groups apart, set `Pan UltiSID 1` to the left
 and `Pan UltiSID 2` to the right in the `Audio Mixer` settings.
