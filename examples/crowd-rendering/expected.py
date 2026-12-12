@@ -2,8 +2,17 @@ from itertools import pairwise
 
 import numpy as np
 
-SAMPLES = {"main": 0, "partial": 13, "touch": 16, "separate": 29, "turn": 32, "timing": 64,
-           "shot-crossing": 29, "shot-separation": 41, "shot-timing": 64}
+SAMPLES = {
+    "main": 0,
+    "partial": 13,
+    "touch": 16,
+    "separate": 29,
+    "turn": 32,
+    "timing": 64,
+    "shot-crossing": 29,
+    "shot-separation": 41,
+    "shot-timing": 64,
+}
 GRUNT = (
     ".######.",
     "##.##.##",
@@ -34,7 +43,9 @@ def expected_frame(chargen, variant):
         draw(x + travel, y, GRUNT, 5)
         draw(x + 32 - travel, y + 3, GRUNT, 5)
     if variant.startswith("shot-"):
-        for x, y in zip((12,22,32,42,52,62,72,82,88,94), (36,40,44,48,52,56,60,48,52,44)):
+        for x, y in zip(
+            (12, 22, 32, 42, 52, 62, 72, 82, 88, 94), (36, 40, 44, 48, 52, 56, 60, 48, 52, 44)
+        ):
             draw(2 * (x + phase), y + 2 * phase, ("##", "##"), 5)
     else:
         draw(189 - phase, 98, ("####", "####"), 2)

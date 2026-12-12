@@ -51,7 +51,7 @@ SCENES = {
         0,
         3,
         (4, 99),
-        [(max(4, x - 15), y + min(30, abs(99-y)) * (1 if y < 99 else -1)) for x, y in WAVE_TWO],
+        [(max(4, x - 15), y + min(30, abs(99 - y)) * (1 if y < 99 else -1)) for x, y in WAVE_TWO],
         None,
     ),
     "crowd": ("LEVEL 2", 0, 3, (76, 91), WAVE_TWO_MOVED, (88, 115)),
@@ -130,11 +130,11 @@ def expected_frame(chargen, variant):
         draw_crowd(image, grunts)
     if variant == "crowd-timing":
         for shot_x in range(18, 127, 12):
-            image[102:104, 2*shot_x:2*shot_x+2] = 5
+            image[102:104, 2 * shot_x : 2 * shot_x + 2] = 5
     if shot:
         x, y = shot
         y &= ~1
-        image[y:y+2, 2*x:2*x+2] = 5
+        image[y : y + 2, 2 * x : 2 * x + 2] = 5
     if player:
         actors.append((PLAYER, player))
     draw_sprites(image, actors)
