@@ -77,36 +77,35 @@ pal_hi  .for k = 0, k < KEYS_88, k += 1
 latch_lo .byte <1022,<984       ; timer A counts latch + 1 clocks for each ms
 latch_hi .byte >1022,>984
 
-; Screen codes that fill a character from the bottom, from 0 to 8 lines.
-rise    = [$20,$64,$6f,$79,$62,$f8,$f7,$e3,$a0]
+; The bar of a voice has three characters, with 24 lines.
 lines   .sfunction n,row,n*3/4-8*row < 0 ? 0 : (n*3/4-8*row > 8 ? 8 : n*3/4-8*row)
 bar_low .for n = 0, n < 32, n += 1
-        .byte rise[lines(n+1,0)*(n > 0)]
+        .byte BAR+lines(n+1,0)*(n > 0)
         .endfor
 bar_middle .for n = 0, n < 32, n += 1
-        .byte rise[lines(n+1,1)]
+        .byte BAR+lines(n+1,1)
         .endfor
 bar_high .for n = 0, n < 32, n += 1
-        .byte rise[lines(n+1,2)]
+        .byte BAR+lines(n+1,2)
         .endfor
 
 line_lo .for n = 0, n < PIECES, n += 1
-        .byte <($d800+40*(5+2*n)+3)
+        .byte <($d800+40*(3+n)+3)
         .endfor
 line_hi .for n = 0, n < PIECES, n += 1
-        .byte >($d800+40*(5+2*n)+3)
+        .byte >($d800+40*(3+n)+3)
         .endfor
 score_lo .byte <score1,<score2,<score3,<score4
 score_hi .byte >score1,>score2,>score3,>score4
 
-; Text. CHROUT control codes: $93 clears the screen, $05 is white, $97 is grey (PDF 398).
-page1   .text $93,$05,13,"   expressive piano",13,13,$97,13,13
-        .text "   1  chopin: nocturne op. 9 no. 2",13,13
-        .text "   2  chopin: nocturne in c sharp minor",13,13
-        .null "   3  bach: prelude and fugue in c",13,13
+; Text. The CHROUT code $93 clears the screen (PDF 398). set_screen adds the colours.
+page1   .text $93,13,"   expressive piano",13,13
+        .text "   1  chopin: nocturne op. 9 no. 2",13
+        .text "   2  chopin: nocturne in c sharp minor",13
+        .null "   3  bach: prelude and fugue in c",13
 page2   .text "   4  debussy: des pas sur la neige",13,13
-        .text "   space  stop",13,13,13,13,13,13,13
-        .text "   sid chips:",13,13
+        .text "   space  stop           sid chips:",13,13,13,13,13,13,13,13,13,13,13,13,13
+        .text "     key down       still ringing",13,13
         .text "   performances: maestro v3, google",13
         .null "   cc by-nc-sa 4.0"
 

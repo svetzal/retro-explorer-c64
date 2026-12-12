@@ -1,5 +1,6 @@
 ; Play recorded piano performances on every SID voice of a C64 Ultimate.
-; voices.inc shares the voices and plays the notes. tables.inc holds the piano.
+; voices.inc shares the voices and plays the notes. keyboard.inc draws the keys.
+; tables.inc holds the sound of the piano and the scores.
 ; Sources: Commodore 64 Programmer's Reference Guide (1982), c64-prg, PDF pages.
 ; guidance/techniques/sid-music.md (eight SIDs) and note-loudness.md (the strike).
 
@@ -7,6 +8,7 @@ SID     :?= $d400               ; the first chip
 ASSUME  :?= 0                   ; for the check only: 8 skips the search for the chips
 SPLIT_A8 :?= 0                  ; for the check only: where ASSUME puts them
 FIRST   :?= 0                   ; for the check only: the first piece
+TEST_PICTURE :?= 0              ; for the check only: show fixed keys and play nothing
 TEST_NEXT :?= 0                 ; for the check only: press this key after 100 strikes
 
 LEAD    = 60                    ; ms from the choice of a voice to its strike
@@ -15,7 +17,7 @@ PAUSE   = 300                   ; ticks between two pieces
 PIECES  = 4
 VOICES  = 24
 MIDDLE_C = 39                   ; key 0 is A0
-BARS    = $0400+40*16+8         ; three rows of the screen
+BARS    = SCREEN+40*10+8        ; three rows of the screen
 
 ; Zero page. The KERNAL does not run after the start.
         .virtual $02
@@ -42,6 +44,11 @@ fifo_out .byte ?
 pausing .word ?                 ; ticks before the next piece, 0 when there is none
 current .byte ?                 ; the piece
 pressed .byte ?                 ; the key of the last scan
+cell    .word ?                 ; a character of the picture
+ink     .byte ?
+mask    .byte ?
+others  .byte ?
+light_at .byte ?                ; the last key that light compared
         .endvirtual
 
 * = $0801
@@ -65,15 +72,26 @@ start   sei
         bne -
 +       lda chips
         ora #"0"
-        sta $0400+40*20+14
-        lda #0
-        sta $d020
-        sta $d021
+        sta $0400+40*8+36
         sei                     ; CHROUT turned interrupts on
+        jsr set_screen
         jsr set_voices
         jsr set_clock
         lda #FIRST
         jsr play_piece
+        .if TEST_PICTURE        ; for the check only
+        ldx #KEYS_88-1
+-       lda test_keys,x
+        sta want,x
+        dex
+        bpl -
+-       jsr light
+        jsr struck
+        jmp -
+test_keys .for k = 0, k < KEYS_88, k += 1
+        .byte (k*k/5+k) % 3
+        .endfor
+        .endif
 
 ; Do the earliest event when its time comes. The order never depends on the speed
 ; of the program, so the same score always uses the same voices.
@@ -103,6 +121,7 @@ ready   lda now
         jsr event
         jmp loop
 idle    jsr scan
+        jsr light
         jmp loop
 
 event   cpx #4
@@ -174,7 +193,7 @@ play_piece
         sta current
         jsr silence
         ldx #PIECES-1           ; show the piece
--       lda #12                 ; grey
+-       lda #3                  ; cyan
         cpx current
         bne +
         lda #7                  ; yellow
@@ -228,4 +247,5 @@ play_piece
         rts
 
         .include "voices.inc"
+        .include "keyboard.inc"
         .include "tables.inc"

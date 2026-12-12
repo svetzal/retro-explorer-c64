@@ -32,11 +32,11 @@ cycle_limit = 90_000_000
 
 # For the check only: each layout of eight chips. The registers are in RAM. VICE has one SID here.
 [variants.eight-in-ram]
-defines = ["SID:=$c000", "ASSUME:=8"]
+defines = ["SID:=$a000", "ASSUME:=8"]
 
 [variants.bach-in-ram]
-defines = ["SID:=$c000", "ASSUME:=8", "SPLIT_A8:=1", "FIRST:=2"]
+defines = ["SID:=$a000", "ASSUME:=8", "SPLIT_A8:=1", "FIRST:=2"]
 
 # For the check only: press key 2 at the hundredth strike.
 [variants.next]
-defines = ["SID:=$c000", "ASSUME:=8", "TEST_NEXT:=2"]
+defines = ["SID:=$a000", "ASSUME:=8", "TEST_NEXT:=2"]

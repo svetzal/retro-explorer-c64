@@ -8,6 +8,7 @@ loudness of each note, the timing and the sustain pedal come from the pianist.
 - "I'd like to see what I can do to play back the same expressive tones on the
   C64 Ultimate." This refers to the Expressive Piano project on the Amiga.
 - "Let's make soft and loud notes sound right."
+- "Let's build the on-screen keyboard."
 - The owner compared two sounds and said: "bright sounds more like a piano, let's
   build the piano project". In that sound, loud notes are also brighter.
 
@@ -34,8 +35,12 @@ If it finds none, it plays on one chip at `$D400`.
 | 1 to 4 | Play a piece from its start |
 | Space | Stop |
 
-The pieces play in order, with six seconds between them. Each column on the
-screen is one voice. Its height follows the loudness of the note.
+The pieces play in order, with six seconds between them.
+
+The screen shows the 88 keys of a piano. A key is orange while the pianist holds
+it. It is yellow while the pedal lets it ring. It becomes white or black again when
+the note stops. Each green bar is one voice, and its height follows the loudness of
+the note.
 
 This command plays the same program in VICE:
 
@@ -52,7 +57,9 @@ notes stop too early. Use VICE to check the program, not to judge the sound.
   NTSC (starter default) and a C64 PAL (agent choice).
 - VICE machine and model: `x64sc`, models `ntsc` and `c64`
 - Video standard: NTSC, VIC-II 6567 (starter default), and PAL, VIC-II 6569
-- RAM: 64 KiB (starter default). The program and scores use `$0801` to `$9FFF`.
+- RAM: 64 KiB (starter default). The program and scores use `$0801` to `$9FFF`. The
+  screen is at `$C000` and the characters are at `$C800`.
+- Display: multicolour characters, 40 columns by 25 rows (agent choice)
 - Sound chip: one to eight SIDs. Eight UltiSIDs are the owner's hardware. VICE has
   one 6581 (starter default).
 - Firmware: KERNAL 901227-03 (revision 3), BASIC V2 901226-01 and character ROM
@@ -65,8 +72,8 @@ notes stop too early. Use VICE to check the program, not to judge the sound.
 ## How it works
 
 [main.asm](main.asm) starts the program, keeps the time and reads the keys.
-[voices.inc](voices.inc) shares the voices. [tables.inc](tables.inc) holds the
-sound and the scores.
+[voices.inc](voices.inc) shares the voices. [keyboard.inc](keyboard.inc) draws the
+keys. [tables.inc](tables.inc) holds the sound and the scores.
 
 - **Clock.** CIA 1 timer B counts the underflows of timer A, one for each ms
   (c64-prg, PDF 348 to 350 and 449). The CPU waits during a strike, but this clock
@@ -81,6 +88,21 @@ sound and the scores.
   must be 6 dB quieter. This is an agent choice.
 - **Pedal.** A released key sounds on while the pedal is down. A damper then stops
   the note in about one second. The 20 highest keys have no damper.
+
+### The picture of the keys
+
+A dot of a multicolour character is two pixels wide and has one of four colours
+(c64-prg, PDF 134 to 136). A white key has two dots and a dark gap. The 52 white
+keys thus need 312 of the 320 pixels. A black key covers the gap and one dot of the
+next white key.
+
+Each column of the screen has one character for the part with black keys and one for
+the part below. All rows of a part repeat the same character. A change of a key
+then writes 8 to 32 bytes, for the full height of the key.
+
+The note code writes only the state of a key, in the table `want`. The main loop
+compares that table with the picture when no event is due. It draws one changed key
+at a time, so the picture never delays a note by more than one key.
 
 ### The piano settings
 
@@ -117,11 +139,16 @@ The scores are files from the Amiga project. Its event format is:
 
 ```sh
 uv run python scripts/c64.py check projects/expressive-piano --audio
+uv run python scripts/c64.py check projects/expressive-piano/picture
 ```
 
 `expected.py` plays the same scores with its own model. The check compares every
 voice after 240 strikes: its key, loudness, pitch, pulse width and decay. With
-one SID, it also compares the time and length of each strike with the score.
+one SID, it also compares the time and length of each strike with the score. It
+compares the state of the 88 keys, and the characters of the picture.
+
+The second command is only for the check. It shows a fixed state for each key and
+compares all pixels of the display with a model.
 
 These variants are only for the check. They put the registers of eight chips in
 RAM, because VICE has one SID.
@@ -149,6 +176,11 @@ Claude read the memory of the machine during the performance. The program found
 eight chips. In pieces 2 and 3, no note was more than 3 ms late and no note was
 lost. In piece 2, 11 notes stopped early, as in the model. We did not observe the
 change from piece 4 back to piece 1.
+
+We added the picture of the keys later on the same day. Claude compared its
+characters with the state of the keys 192 times in the first minute of piece 1. They
+always agreed. The picture was at most two keys behind the notes, and no note was
+more than 2 ms late.
 
 ## Credits
 

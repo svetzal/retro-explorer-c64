@@ -90,6 +90,9 @@ key_up  sta key
         bne +
         lda #0
         sta held,x
+        ldy key
+        lda #1                  ; the key rings
+        sta want,y
         lda pedal
         bne +
         lda key
@@ -101,9 +104,11 @@ key_up  sta key
         rts
 
 ; --- Voice X falls at the speed of a damper. Keeps X.
-damp    lda #$ff
+damp    ldy keys,x
+        lda #$ff
         sta keys,x
         lda #0
+        sta want,y              ; the key goes dark
         sta held,x
         sta count,x
         lda #<slope(DAMPER)
@@ -154,8 +159,10 @@ not_free
         bne queue
         inc drops+1
         bne queue
-+       lda keys,x
++       ldy keys,x
         bmi +                   ; $ff: no key
+        lda #0
+        sta want,y
         inc steals
         bne +
         inc steals+1
@@ -276,8 +283,11 @@ strike  ldy fifo_out
         sta loud_lo,x
         lda #1
         sta held,x
-        lda key
+        ldy key
+        tya
         sta keys,x
+        lda #2                  ; the key is down
+        sta want,y
         ldy steps
         lda loudness,y
         sta loud,x
@@ -342,8 +352,12 @@ each    lda loud,x
         lda loud,x
         sbc fall_hi,x
         beq +
-        bcs ++
-+       lda #$ff                ; silent: the voice has no key
+        bcs +++
++       ldy keys,x              ; silent
+        bmi +
+        lda #0
+        sta want,y
++       lda #$ff                ; the voice has no key
         sta keys,x
         lda #0
         sta held,x
@@ -392,6 +406,10 @@ silence ldx last
         dex
         bpl -
         lda #0
+        ldx #KEYS_88-1
+-       sta want,x
+        dex
+        bpl -
         sta pedal
         sta fifo_in
         sta fifo_out

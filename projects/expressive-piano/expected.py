@@ -175,6 +175,33 @@ def piece(number):
     return (ROOT / f"scores/{PIECES[number]}.score").read_bytes()
 
 
+def dots(key):
+    """The two dots of a key, 160 in a line, and whether it is black."""
+    octave, step = divmod(key, 12)  # from A
+    black = step in (1, 4, 6, 9, 11)
+    whites = 7 * octave + (0, 0, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6)[step]
+    left = 2 + 3 * whites + 2 * black
+    return (left, left + 1), black
+
+
+def keyboard(states):
+    """One line through the black keys and one below them: 0 dark, 1 white, 2 orange, 3 yellow.
+
+    The state of a key is 0 up, 1 ringing or 2 down.
+    """
+    upper, lower = [0] * 160, [0] * 160
+    for black in (False, True):  # a black key covers part of the white key after it
+        for key, state in enumerate(states):
+            place, is_black = dots(key)
+            colour = (1, 3, 2)[state]
+            if is_black == black:
+                for dot in place:
+                    upper[dot] = 0 if black and state == 0 else colour
+                    if not black:
+                        lower[dot] = colour
+    return upper, lower
+
+
 def pitch(key, target):
     value = 440 * 2 ** ((key - 48) / 12) * 2**24 / CLOCKS[target]
     return round(value if value < 65536 else value / 2)  # the top key sounds an octave low
@@ -207,7 +234,7 @@ def verify_state(state, target, variant):
         assert found == wanted, f"{name} {found}, not {wanted}"
     found = [int.from_bytes(ram[at[n] : at[n] + 2], "little") for n in ("steals", "drops")]
     assert found == [len(piano.steals), piano.drops], f"steals and drops {found}"
-    sid = ram[0xC000:0xC200] if chips == 8 else state.io[0x400:0x500]
+    sid = ram[0xA000:0xA200] if chips == 8 else state.io[0x400:0x500]
     bases = SPLIT_A7 if variant == "bach-in-ram" else SPLIT_A5
     for index, voice in enumerate(piano.voices):
         base = bases[index % chips] + 7 * (index // chips)
@@ -218,6 +245,22 @@ def verify_state(state, target, variant):
         assert sid[base : base + 7] == wanted, (
             f"voice {index}: {sid[base : base + 7].hex()}, not {wanted.hex()}"
         )
+    # What each key does, and the picture of what it did a moment ago.
+    states = [0] * 88
+    for voice in piano.voices:
+        if voice.key is not None:
+            states[voice.key] = 2 if voice.held else 1
+    found = list(ram[at["want"] : at["want"] + 88])
+    assert found == states, f"keys {found}, not {states}"
+    shown = list(ram[at["shown"] : at["shown"] + 88])
+    behind = sum(a != b for a, b in zip(shown, states))
+    assert behind <= 4, f"{behind} keys of the picture are behind"
+    for part, line in zip((128, 168), keyboard(shown)):
+        for cell in range(40):
+            a, b, c, d = line[4 * cell : 4 * cell + 4]
+            byte, start = a << 6 | b << 4 | c << 2 | d, 0xC800 + 8 * (part + cell)
+            found = ram[start : start + 8]
+            assert found == bytes([byte] * 8), f"character {part + cell}: {found.hex()}"
     late = ram[at["late"]]
     assert late <= 5, f"a note was {late} ms late"
     return (
