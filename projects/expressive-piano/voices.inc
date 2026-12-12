@@ -378,18 +378,20 @@ show    lsr
 
         lda pausing             ; the pause after a piece
         ora pausing+1
-        beq ++
+        beq +++
         lda pausing
         bne +
         dec pausing+1
 +       dec pausing
         lda pausing
         ora pausing+1
-        bne +
+        bne ++
         ldx current
         inx
-        txa
-        and #PIECES-1
+        cpx pieces
+        bcc +
+        ldx #0
++       txa
         jmp play_piece
 +       rts
 

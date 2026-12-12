@@ -13,6 +13,7 @@ PIECES = ("01-nocturne-op9-2", "09-nocturne-cs-minor", "02-bwv846", "10-debussy-
 CLOCKS = {"c64-ntsc": 1022700, "c64-pal": 985248}
 MS = {"c64-ntsc": 1023, "c64-pal": 985}  # clocks in one ms of the player: 0.03% from true
 CHIPS = {"eight-in-ram": 8, "bach-in-ram": 8, "next": 8}  # VICE has one SID in this starter
+CHIPS |= {"streamed": 8, "slow": 8}  # the variants of disk/c64.toml
 PIECE = {"bach-in-ram": 2, "next": 1}
 STRIKES = 240  # [check] hit
 LEAD, TICK = 60, 20  # ms

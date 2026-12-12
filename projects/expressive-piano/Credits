@@ -12,14 +12,10 @@ https://magenta.tensorflow.org/datasets/maestro
 
 EXP-004 converted the notes, velocities and sustain pedal events to scores.
 
-1. Chopin, Nocturne Op. 9 No. 2
-   2011/MIDI-Unprocessed_06_R3_2011_MID--AUDIO_R3-D3_05_Track05_wav.midi
-2. Chopin, Nocturne in C-sharp minor, Op. posth.
-   2014/MIDI-UNPROCESSED_04-05_R1_2014_MID--AUDIO_05_R1_2014_wav--6.midi
-3. Bach, Prelude and Fugue in C major, BWV 846
-   2014/MIDI-UNPROCESSED_16-18_R1_2014_MID--AUDIO_16_R1_2014_wav--1.midi
-4. Debussy, Des pas sur la neige
-   2018/MIDI-Unprocessed_Recital16_MID--AUDIO_16_R1_2018_wav--3.midi
+The file disk/disks.toml lists each piece and its MIDI recording in MAESTRO
+v3.0.0. Each music disk has a file CREDITS with the list for that disk. The
+short version has these pieces from the list: 01-nocturne-op9-2,
+09-nocturne-cs-minor, 02-bwv846 and 10-debussy-neige.
 
 THE PIANO
 

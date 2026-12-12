@@ -19,12 +19,12 @@ BAR     = 112                   ; nine characters, filled from 0 to 8 lines
 HELD_MARK = 121
 RING_MARK = 122
 FELT    = 123
-FELT_ROW = 14
+FELT_ROW = 16
 UPPER_ROWS = 3
 LOWER_ROWS = 2
-LEGEND_ROW = 21
+LEGEND_ROW = 23
 
-; --- Copy the text from $0400, where the KERNAL wrote it, and build the picture.
+; --- Clear the screen and build the picture.
 set_screen
         lda $01                 ; copy the letters from the character ROM (PDF 124, 280)
         pha
@@ -41,7 +41,7 @@ set_screen
         sta $01
         ldx #0
 -       .for page = 0, page < 4, page += 1
-        lda $0400+256*page,x
+        lda #" "
         sta SCREEN+256*page,x
         lda #3                  ; cyan text
         sta COLOURS+256*page,x
@@ -60,7 +60,7 @@ set_screen
 
         ldx #39
 -       lda #1                  ; a white title
-        sta COLOURS+40*1,x
+        sta COLOURS,x
         lda #5                  ; green bars
         .for row = FELT_ROW-3, row < FELT_ROW, row += 1
         sta COLOURS+40*row,x
@@ -86,12 +86,12 @@ set_screen
         dex
         bpl -
         lda #HELD_MARK          ; the legend
-        sta SCREEN+40*LEGEND_ROW+3
+        sta SCREEN+40*LEGEND_ROW+2
         lda #RING_MARK
-        sta SCREEN+40*LEGEND_ROW+18
+        sta SCREEN+40*LEGEND_ROW+17
         lda #8+7
-        sta COLOURS+40*LEGEND_ROW+3
-        sta COLOURS+40*LEGEND_ROW+18
+        sta COLOURS+40*LEGEND_ROW+2
+        sta COLOURS+40*LEGEND_ROW+17
 
         ldx #KEYS_88-1
 -       lda #0

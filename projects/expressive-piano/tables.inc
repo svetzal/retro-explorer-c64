@@ -89,28 +89,33 @@ bar_high .for n = 0, n < 32, n += 1
         .byte BAR+lines(n+1,2)
         .endfor
 
-line_lo .for n = 0, n < PIECES, n += 1
-        .byte <($d800+40*(3+n)+3)
-        .endfor
-line_hi .for n = 0, n < PIECES, n += 1
-        .byte >($d800+40*(3+n)+3)
-        .endfor
+        .if DISK
+* = (*+255) & $ff00
+BUFFER  .fill 256*BUFFER_PAGES,?
+        .if TEST_DRIVE
+        .enc "screen"
+file0   .text format("%-34s","a disk in ram")
+        .text format("%-34s","chopin: nocturne op. 9 no. 2")
+        .text format("%-34s","chopin: nocturne in c sharp minor")
+        .enc "none"
+file1   .binary "scores/01-nocturne-op9-2.score",0,3000
+file2   .binary "scores/09-nocturne-cs-minor.score",0,3000
+file3
+        .endif
+        .else
+        .enc "screen"           ; the same format as the menu file of a disk
+menu    .text format("%-34s","expressive piano")
+        .text format("%-34s","chopin: nocturne op. 9 no. 2")
+        .text format("%-34s","chopin: nocturne in c sharp minor")
+        .text format("%-34s","bach: prelude and fugue in c")
+        .text format("%-34s","debussy: des pas sur la neige")
+menu_end
+        .enc "none"
 score_lo .byte <score1,<score2,<score3,<score4
 score_hi .byte >score1,>score2,>score3,>score4
-
-; Text. The CHROUT code $93 clears the screen (PDF 398). set_screen adds the colours.
-page1   .text $93,13,"   expressive piano",13,13
-        .text "   1  chopin: nocturne op. 9 no. 2",13
-        .text "   2  chopin: nocturne in c sharp minor",13
-        .null "   3  bach: prelude and fugue in c",13
-page2   .text "   4  debussy: des pas sur la neige",13,13
-        .text "   space  stop           sid chips:",13,13,13,13,13,13,13,13,13,13,13,13,13
-        .text "     key down       still ringing",13,13
-        .text "   performances: maestro v3, google",13
-        .null "   cc by-nc-sa 4.0"
-
 score1  .binary "scores/01-nocturne-op9-2.score"
 score2  .binary "scores/09-nocturne-cs-minor.score"
 score3  .binary "scores/02-bwv846.score"
 score4  .binary "scores/10-debussy-neige.score"
+        .endif
         .cerror * > $a000, "the scores reach the BASIC ROM"

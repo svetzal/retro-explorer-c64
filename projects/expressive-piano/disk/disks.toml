@@ -1,0 +1,234 @@
+# The music disks. make.py writes one D64 for each table in [disk].
+# A menu title has at most 34 characters. "performance" is the MIDI file in MAESTRO v3.0.0.
+
+[disk.sampler]
+title = "expressive piano"
+pieces = [
+    "01-nocturne-op9-2",
+    "02-bwv846",
+    "03-bwv802",
+    "04-scarlatti-k145",
+    "05-haydn-hob16-23",
+    "06-mozart-k333",
+    "07-beethoven-op31-3",
+    "08-schubert-d962",
+    "09-nocturne-cs-minor",
+    "10-debussy-neige",
+]
+
+[disk.spain]
+title = "postcards from spain"
+pieces = [
+    "spain-01",
+    "spain-02",
+    "spain-03",
+    "spain-04",
+    "spain-05",
+]
+
+[disk.midnight]
+title = "after midnight"
+pieces = [
+    "01-nocturne-op9-2",
+    "09-nocturne-cs-minor",
+    "midnight-03",
+    "midnight-04",
+    "midnight-05",
+]
+
+[disk.mist]
+title = "mist, snow and moonlight"
+pieces = [
+    "mist-01",
+    "10-debussy-neige",
+    "mist-03",
+    "mist-04",
+    "mist-05",
+]
+
+[disk.early]
+title = "before the piano"
+pieces = [
+    "early-01",
+    "early-02",
+    "early-03",
+    "early-04",
+    "early-05",
+]
+
+[disk.bach]
+title = "two hands in conversation"
+pieces = [
+    "bach-01",
+    "bach-02",
+    "03-bwv802",
+    "bach-04",
+    "bach-05",
+    "bach-06",
+    "bach-07",
+]
+
+[piece.01-nocturne-op9-2]
+menu = "chopin: nocturne op. 9 no. 2"
+title = "Chopin, Nocturne Op. 9 No. 2"
+performance = "2011/MIDI-Unprocessed_06_R3_2011_MID--AUDIO_R3-D3_05_Track05_wav.midi"
+
+[piece.02-bwv846]
+menu = "bach: prelude and fugue in c"
+title = "Bach, Prelude and Fugue in C major, BWV 846"
+performance = "2014/MIDI-UNPROCESSED_16-18_R1_2014_MID--AUDIO_16_R1_2014_wav--1.midi"
+
+[piece.03-bwv802]
+menu = "bach: duet in e minor"
+title = "Bach, Duet in E minor, BWV 802"
+performance = "2009/MIDI-Unprocessed_06_R1_2009_03-07_ORIG_MID--AUDIO_06_R1_2009_06_R1_2009_03_WAV.midi"
+
+[piece.04-scarlatti-k145]
+menu = "scarlatti: sonata k. 145"
+title = "Scarlatti, Sonata K. 145"
+performance = "2014/MIDI-UNPROCESSED_19-21_R3_2014_MID--AUDIO_21_R3_2014_wav--2.midi"
+
+[piece.05-haydn-hob16-23]
+menu = "haydn: sonata hob. xvi:23, i"
+title = "Haydn, Sonata Hob. XVI:23, first movement"
+performance = "2015/MIDI-Unprocessed_R1_D1-1-8_mid--AUDIO-from_mp3_02_R1_2015_wav--2.midi"
+
+[piece.06-mozart-k333]
+menu = "mozart: sonata k. 333, i"
+title = "Mozart, Sonata K. 333, first movement"
+performance = "2017/MIDI-Unprocessed_052_PIANO052_MID--AUDIO-split_07-06-17_Piano-e_3-03_wav--3.midi"
+
+[piece.07-beethoven-op31-3]
+menu = "beethoven: op. 31 no. 3, i"
+title = "Beethoven, Sonata Op. 31 No. 3, first movement"
+performance = "2008/MIDI-Unprocessed_09_R1_2008_01-05_ORIG_MID--AUDIO_09_R1_2008_wav--2.midi"
+
+[piece.08-schubert-d962]
+menu = "schubert: sonata d. 960, iii"
+title = "Schubert, Sonata D. 960, third movement"
+performance = "2009/MIDI-Unprocessed_21_R2_2009_01_ORIG_MID--AUDIO_21_R2_2009_21_R2_2009_03_WAV.midi"
+
+[piece.09-nocturne-cs-minor]
+menu = "chopin: nocturne in c# minor"
+title = "Chopin, Nocturne in C-sharp minor, Op. posth."
+performance = "2014/MIDI-UNPROCESSED_04-05_R1_2014_MID--AUDIO_05_R1_2014_wav--6.midi"
+
+[piece.10-debussy-neige]
+menu = "debussy: des pas sur la neige"
+title = "Debussy, Des pas sur la neige"
+performance = "2018/MIDI-Unprocessed_Recital16_MID--AUDIO_16_R1_2018_wav--3.midi"
+
+[piece.spain-01]
+menu = "albeniz: evocacion"
+title = "Isaac Albéniz, Evocacion from 'Iberia'"
+performance = "2009/MIDI-Unprocessed_14_R1_2009_01-05_ORIG_MID--AUDIO_14_R1_2009_14_R1_2009_02_WAV.midi"
+
+[piece.spain-02]
+menu = "debussy: la puerta del vino"
+title = "Claude Debussy, Preludes, Book II, III - La puerta del vino"
+performance = "2013/ORIG-MIDI_01_7_8_13_Group__MID--AUDIO_02_R2_2013_wav--2.midi"
+
+[piece.spain-03]
+menu = "albeniz: asturias"
+title = "Isaac Albéniz, Asturias"
+performance = "2009/MIDI-Unprocessed_03_R1_2009_03-08_ORIG_MID--AUDIO_03_R1_2009_03_R1_2009_06_WAV.midi"
+
+[piece.spain-04]
+menu = "albeniz / godowsky: tango"
+title = "Isaac Albéniz / Leopold Godowsky, Tango"
+performance = "2009/MIDI-Unprocessed_03_R1_2009_03-08_ORIG_MID--AUDIO_03_R1_2009_03_R1_2009_07_WAV.midi"
+
+[piece.spain-05]
+menu = "albeniz: triana"
+title = "Isaac Albéniz, Triana from 'Iberia'"
+performance = "2004/MIDI-Unprocessed_SMF_17_R1_2004_03-06_ORIG_MID--AUDIO_20_R2_2004_08_Track08_wav.midi"
+
+[piece.midnight-03]
+menu = "scriabin: left hand op. 9"
+title = "Alexander Scriabin, Prelude and Nocturne for Left Hand, Op. 9"
+performance = "2008/MIDI-Unprocessed_01_R1_2008_01-04_ORIG_MID--AUDIO_01_R1_2008_wav--3.midi"
+
+[piece.midnight-04]
+menu = "chopin: nocturne op. 15 no. 2"
+title = "Frédéric Chopin, Nocturne in F-sharp Major, Op. 15, No. 2"
+performance = "2008/MIDI-Unprocessed_17_R2_2008_01-04_ORIG_MID--AUDIO_17_R2_2008_wav--1.midi"
+
+[piece.midnight-05]
+menu = "chopin: nocturne op. 27 no. 2"
+title = "Frédéric Chopin, Nocturne Op. 27 No. 2 in D-flat Major"
+performance = "2015/MIDI-Unprocessed_R1_D2-21-22_mid--AUDIO-from_mp3_22_R1_2015_wav--4.midi"
+
+[piece.mist-01]
+menu = "janacek: in the mists, i"
+title = "Leoš Janáček, In the Mists, I. Andante"
+performance = "2015/MIDI-Unprocessed_R1_D2-13-20_mid--AUDIO-from_mp3_19_R1_2015_wav--4.midi"
+
+[piece.mist-03]
+menu = "debussy: voiles"
+title = "Claude Debussy, 'Voiles' from Preludes, Book I"
+performance = "2008/MIDI-Unprocessed_07_R3_2008_01-05_ORIG_MID--AUDIO_07_R3_2008_wav--4.midi"
+
+[piece.mist-04]
+menu = "debussy: reflets dans l'eau"
+title = "Claude Debussy, Images, Book I, 'Reflets dans l'eau'"
+performance = "2008/MIDI-Unprocessed_06_R2_2008_01-05_ORIG_MID--AUDIO_06_R2_2008_wav--4.midi"
+
+[piece.mist-05]
+menu = "debussy: la terrasse, ii no. 7"
+title = "Claude Debussy, Prelude No. 7, Book II, La terrasse des audiences du clair de lune"
+performance = "2018/MIDI-Unprocessed_Recital9-11_MID--AUDIO_10_R1_2018_wav--3.midi"
+
+[piece.early-01]
+menu = "gibbons: pavan"
+title = "Orlando Gibbons, Pavan"
+performance = "2018/MIDI-Unprocessed_Recital13-15_MID--AUDIO_15_R1_2018_wav--2.midi"
+
+[piece.early-02]
+menu = "purcell: suite z. 666"
+title = "Henry Purcell, Suite in C Major, Z. 666 (Complete)"
+performance = "2014/MIDI-UNPROCESSED_21-22_R1_2014_MID--AUDIO_21_R1_2014_wav--7.midi"
+
+[piece.early-03]
+menu = "pachelbel: chaconne in f minor"
+title = "Johann Pachelbel, Chaconne in F Minor"
+performance = "2008/MIDI-Unprocessed_06_R2_2008_01-05_ORIG_MID--AUDIO_06_R2_2008_wav--1.midi"
+
+[piece.early-04]
+menu = "handel: suite hwv 427"
+title = "George Frideric Handel, Suite No. 2 in F Major, HWV 427 (Complete)"
+performance = "2017/MIDI-Unprocessed_079_PIANO079_MID--AUDIO-split_07-09-17_Piano-e_1-04_wav--1.midi"
+
+[piece.early-05]
+menu = "handel: chaconne in g"
+title = "George Frideric Handel, Chaconne in G"
+performance = "2009/MIDI-Unprocessed_18_R1_2009_01-03_ORIG_MID--AUDIO_18_R1_2009_18_R1_2009_01_WAV.midi"
+
+[piece.bach-01]
+menu = "bach: duet in g, bwv 804"
+title = "Johann Sebastian Bach, Duet in G, BWV 804"
+performance = "2009/MIDI-Unprocessed_06_R1_2009_03-07_ORIG_MID--AUDIO_06_R1_2009_06_R1_2009_04_WAV.midi"
+
+[piece.bach-02]
+menu = "bach: p & f in f, bwv 856"
+title = "Johann Sebastian Bach, Prelude and Fugue in F Major, WTC I, BWV 856"
+performance = "2015/MIDI-Unprocessed_R1_D1-1-8_mid--AUDIO-from_mp3_06_R1_2015_wav--1.midi"
+
+[piece.bach-04]
+menu = "bach: p & f in a minor, bwv 889"
+title = "Johann Sebastian Bach, Prelude and Fugue in A Minor, WTC II, BWV 889"
+performance = "2015/MIDI-Unprocessed_R1_D1-9-12_mid--AUDIO-from_mp3_12_R1_2015_wav--1.midi"
+
+[piece.bach-05]
+menu = "bach: p & f in c# major, bwv 848"
+title = "Johann Sebastian Bach, Prelude and Fugue in C-Sharp Major, WTC I, BWV 848"
+performance = "2011/MIDI-Unprocessed_04_R1_2011_MID--AUDIO_R1-D2_02_Track02_wav.midi"
+
+[piece.bach-06]
+menu = "bach: p & f in d minor, bwv 875"
+title = "Johann Sebastian Bach, Prelude and Fugue in D Minor, WTC II, BWV 875"
+performance = "2017/MIDI-Unprocessed_065_PIANO065_MID--AUDIO-split_07-07-17_Piano-e_3-01_wav--1.midi"
+
+[piece.bach-07]
+menu = "bach: p & f in g, bwv 884"
+title = "Johann Sebastian Bach, Prelude and Fugue in G Major, WTC II, BWV 884"
+performance = "2017/MIDI-Unprocessed_060_PIANO060_MID--AUDIO-split_07-07-17_Piano-e_2-04_wav--1.midi"
