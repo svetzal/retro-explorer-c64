@@ -130,7 +130,7 @@ The check reads sound and register writes. VICE 3.10 gives values without meanin
 for the envelope register `$D41C` when sound is off. Use `--audio` for a program
 that reads it.
 
-Claude measured the envelope on Stacey's C64 Ultimate on 2026-12-12. The machine
+Claude measured the envelope on a C64 Ultimate on 2026-12-12. The machine
 reports `C64 Ultimate (V1.49) 1.1.0`. A test program struck voice 3 with lengths
 from 1 to 255 steps, four times each. It read `$D41C` after each strike.
 
@@ -150,7 +150,7 @@ person hears.
 
 ## Open questions
 
-- **Listening.** On 2026-12-12 Stacey compared the variants and reported that
+- **Listening.** On 2026-12-12 the owner compared the variants and reported that
   `bright` sounds more like a piano. Nobody has compared them on a real 6581 or
   8580.
 - **Loudness on a real 6581.** Its converters are not exactly linear. A recording

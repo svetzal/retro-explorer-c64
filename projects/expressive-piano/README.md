@@ -264,9 +264,9 @@ tests those.
 
 ### On the C64 Ultimate
 
-On 2026-12-12 the program ran on Stacey's C64 Ultimate, firmware 1.1.0, NTSC. The
+On 2026-12-12 the program ran on a C64 Ultimate, firmware 1.1.0, NTSC. The
 split was `1/4 (A7,A8)`, with UltiSID 1 at `$D400` and UltiSID 2 at `$D420`.
-Stacey listened to all four pieces and reported that the playback worked well.
+The owner listened to all four pieces and reported that the playback worked well.
 
 Claude read the memory of the machine during the performance. The program found
 eight chips. In pieces 2 and 3, no note was more than 3 ms late and no note was

@@ -17,8 +17,8 @@ ignored `local/` and `build/` folders and the prepared `.venv`.
   better one. Record the controls and measurements that VICE gives in
   [the evidence the tools collect](guidance/starter/toolchain.md#evidence-the-tools-collect),
   each with a check that has a failure control.
-- **The C64 Ultimate as a physical target.** Stacey owns a C64 Ultimate. She
-  describes an API in its FPGA that can write and read memory, capture the
+- **The C64 Ultimate as a physical target.** The owner has a C64 Ultimate.
+  They describe an API in its FPGA that can write and read memory, capture the
   screen and reboot the machine. That API could let the agent run and measure
   a program on physical hardware. Nobody has integrated or checked it in this
   starter. An integration belongs under `scripts/`, as

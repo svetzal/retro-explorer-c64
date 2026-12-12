@@ -101,7 +101,7 @@ NTSC. Its time stopped, and all three builds failed.
 The second check uses files in RAM. It makes sure that the notes stay the same when
 the drive is slow.
 
-Claude measured the rest on Stacey's C64 Ultimate, firmware 1.1.0, NTSC, on
+Claude measured the rest on a C64 Ultimate, firmware 1.1.0, NTSC, on
 2026-12-12, from the memory of the machine. The example delayed no event in a load of
 6.5 KB. When it waited for each byte, the largest delay was 152 ms. To repeat this, run
 the two disks of the example and read the number on the screen.

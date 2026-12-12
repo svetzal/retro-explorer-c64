@@ -65,7 +65,7 @@ not show the fault of `blocking`.
 
 ### On a C64 Ultimate
 
-On 2026-12-12 Claude ran the disk of each build two times on Stacey's C64 Ultimate,
+On 2026-12-12 Claude ran the disk of each build two times on a C64 Ultimate,
 firmware 1.1.0, NTSC. The drive was its internal 1541. Claude read the numbers from
 memory:
 

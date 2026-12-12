@@ -91,7 +91,7 @@ results for four complete pieces with 4,723 notes:
 | 24 | 0 | 63, all very quiet |
 | 3 | 116 | 2,849 |
 
-On Stacey's C64 Ultimate, the second piece gave the number of the model: 11 notes
+On a C64 Ultimate, the second piece gave the number of the model: 11 notes
 stopped early. Claude read the counter in the memory of the machine on 2026-12-12.
 
 ## Open questions

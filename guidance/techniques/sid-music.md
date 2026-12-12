@@ -161,7 +161,7 @@ A program cannot assume the settings. Count the chips that are separate:
 Test all 32 places from `$D400` to `$D7E0`. The maker's layout uses the page at
 `$D500` too, so a search of one page is not enough. Keep the 16-bit address of each
 chip that you find. The multi SID example does this. On 2026-12-12, it found eight
-chips on Stacey's C64 Ultimate with the split `1/4 (A7,A8)`. UltiSID 1 was at
+chips on a C64 Ultimate with the split `1/4 (A7,A8)`. UltiSID 1 was at
 `$D400` and UltiSID 2 was at `$D420`.
 
 If no oscillator answers, use one chip at `$D400`. VICE 3.10 gives values without
@@ -185,7 +185,7 @@ temperament. The starter runs VICE with one SID. The multi SID check proves the
 count of one. It also writes the registers of eight chips to RAM and compares
 the layouts of two range splits.
 
-**C64 Ultimate.** Claude measured Stacey's machine over the network on
+**C64 Ultimate.** Claude measured one machine over the network on
 2026-12-12. It reports `C64 Ultimate (V1.49) 1.1.0`. It was in NTSC mode with
 empty SID sockets. The method was:
 
@@ -205,7 +205,7 @@ These are register results. They do not show how the music sounds.
 
 ## Open questions
 
-- **Eight loud chips.** Stacey listened to the expressive piano on eight SIDs and
+- **Eight loud chips.** The owner listened to the expressive piano on eight SIDs and
   reported that the playback worked well. Nobody has reported on the multi SID
   example, where all chips play at a higher level. Listen for distortion when the
   eighth entry joins. Then compare with a lower chip volume.
