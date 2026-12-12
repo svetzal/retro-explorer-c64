@@ -209,7 +209,14 @@ your computer. `PUT streams/audio:start?ip=<computer>` sends the sound to port
 The sources say that a video packet has four lines of 384 pixels, as colour
 codes. An audio packet has 192 stereo samples of 16 bits, at about 48 kHz. They
 also say that the streams use only the wired network port. The starter has no
-receiver, and nobody has tested the streams here.
+receiver. The owner uses the streams with a separate program, `r64u`. Its
+changelog gives this advice:
+
+- If the machine cannot find your computer from its wired port, turn off the
+  Wi-Fi of the machine.
+- If the stream starts but no packets arrive, look for a firewall.
+- On Wi-Fi, packets can arrive unevenly. Keep some sound in reserve before you
+  play it.
 
 ## Know what is tested
 
@@ -229,9 +236,12 @@ one, send the call from this guide and compare the answer.
 | Settings | A change applied immediately and stayed after a reset. |
 | `load_prg` | The machine loaded a program and showed `READY.` We did not examine the program. |
 
-Some subjects come from the description only. They are the joystick, the mouse,
-cartridges, SID and MOD files, and the streams. They are also reboot, the
-password and the calls that save settings. Test a call before a project depends on it.
+The owner reports that the joystick calls, the video stream and the audio stream
+work on the same machine. Claude did not measure them.
+
+Some subjects come from the description only. They are the mouse, cartridges,
+and SID and MOD files. They are also reboot, the password and the calls that
+save settings. Test a call before a project depends on it.
 
 ## Report a result
 

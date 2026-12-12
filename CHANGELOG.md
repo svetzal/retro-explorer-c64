@@ -10,6 +10,11 @@ ends. [The system guide](guidance/starter/system.md) gives the procedure.
 
 ## [Unreleased]
 
+### Changed
+
+- The C64 Ultimate guide now says that the joystick calls and the picture and
+  sound streams work. It also gives advice for streams that do not arrive.
+
 ## [0.3.1] - 2026-12-12
 
 ### Added
