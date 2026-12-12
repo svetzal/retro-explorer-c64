@@ -99,5 +99,31 @@
       "format": "txt",
       "url": "https://raw.githubusercontent.com/GideonZ/1541u-documentation/f38dc1b9f3a9f1c30be104edb37211da02f054e5/api/api_calls.rst"
     }
+  },
+  {
+    "id": "resid-envelope",
+    "kind": "web",
+    "title": "reSID envelope generator, envelope.h and envelope.cc",
+    "citation": "Dag Lem, reSID, libsidplayfp copy, GitHub commit of 2025-08-11.",
+    "accessed": "2026-12-12",
+    "notes": "The emulation code describes the rate counter, its periods, the decay segments and the ADSR delay bug. The author reports measurements of ENV3 on real chips. The entry downloads envelope.h. The table of rate periods is in envelope.cc of the same commit.",
+    "url": "https://github.com/libsidplayfp/resid/blob/3bf8eff22bc81743d2d5fa089eaf2414bf3ed6e4/envelope.h",
+    "content": {
+      "format": "txt",
+      "url": "https://raw.githubusercontent.com/libsidplayfp/resid/3bf8eff22bc81743d2d5fa089eaf2414bf3ed6e4/envelope.h"
+    }
+  },
+  {
+    "id": "ultimate-adsr",
+    "kind": "web",
+    "title": "1541ultimate FPGA source, adsr_multi.vhd",
+    "citation": "Gideon Zweijtzer, GitHub commit of 2026-12-12.",
+    "accessed": "2026-12-12",
+    "notes": "The envelope logic of the SID in the Ultimate cartridges. It has the same rate counter. The source does not say that the UltiSID of the C64 Ultimate uses this file.",
+    "url": "https://github.com/GideonZ/1541ultimate/blob/dc4ca52849f9c0ee1d402605996e6916d382e18e/fpga/sid6581/vhdl_source/adsr_multi.vhd",
+    "content": {
+      "format": "txt",
+      "url": "https://raw.githubusercontent.com/GideonZ/1541ultimate/dc4ca52849f9c0ee1d402605996e6916d382e18e/fpga/sid6581/vhdl_source/adsr_multi.vhd"
+    }
   }
 ]

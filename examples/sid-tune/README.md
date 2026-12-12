@@ -13,18 +13,22 @@ The example does not show the filter, sound effects or music behind a game.
 | `sawtooth` | `$20`, sawtooth | Bright, like brass | Not used |
 
 The envelope is the same for each variant. Register 5 is `$19`: attack 8 ms and
-decay 750 ms. Register 6 is `$68`: sustain level 6 and release 300 ms. These
-times are for a 1 MHz clock (PDF 485).
+decay 750 ms. Register 6 is `$60`: sustain level 6. These times are for a 1 MHz
+clock (PDF 485).
 
 ## Find the example code
 
 [main.asm](main.asm) has three marked parts and no context:
 
-1. Set all registers to zero, then set the sound of each voice and the volume.
+1. Set all registers to zero, then set the pulse widths and the volume.
 2. Select the values for NTSC or PAL. Start CIA 1 timer A and wait for each tick
    of 10 ms.
-3. At each tick, count down the note of each voice. Clear the gate near the end
-   of the note. Then read the next note and set the gate.
+3. At each tick, count down the note of each voice. Near the end of the note,
+   clear the gate and set the envelope rates to 0. Then read the next note, set
+   the gate and write the envelope.
+
+The rates must be 0 before the gate opens. If they are not, the note can start
+about 33 ms late. Read [the guide](../../guidance/techniques/note-loudness.md#know-the-rate-counter).
 
 The score is a table of note numbers and lengths in ticks. Note 0 is a rest. The
 assembler calculates the two pitch tables from the clocks.
@@ -51,8 +55,9 @@ uv run python scripts/c64.py check examples/sid-tune --audio
 
 The check plays ten seconds. It compares the SID registers, the time of each
 gate change and the pitch of the first bar in the recorded sound. It fails when
-the volume is 0, when the clock tables are exchanged and when the release is one
-tick early. It does not show how the music sounds to a person or on a real SID.
+the volume is 0, when the clock tables are exchanged and when the gate closes one
+tick early. It also fails when a note starts late. It does not show how the music
+sounds to a person or on a real SID.
 
 ## Sources
 

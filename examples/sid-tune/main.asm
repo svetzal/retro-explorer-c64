@@ -6,7 +6,7 @@
 WAVE :?= $40                    ; control register: $10 triangle, $20 sawtooth, $40 pulse
 SID = $d400                     ; PDF 343
 QUARTER = 48                    ; ticks in a quarter note: 480 ms
-GAP = 6                         ; ticks of release before the next note
+GAP = 6                         ; ticks of silence before the next note
 END = $ff
 
 * = $0801
@@ -16,7 +16,7 @@ END = $ff
 
 start   sei                     ; the KERNAL interrupt also reads the timer flag
 
-; >>> EXAMPLE 1 of 3: silence the chip, then give each voice its sound.
+; >>> EXAMPLE 1 of 3: silence the chip, then set the pulse width and the volume.
         ldx #24
         lda #0
 -       sta SID,x               ; registers 0-24 are write-only (PDF 480)
@@ -26,10 +26,6 @@ start   sei                     ; the KERNAL interrupt also reads the timer flag
 -       ldy offset,x
         lda #$08                ; pulse width $800 is a square wave (PDF 481)
         sta SID+3,y
-        lda #$19                ; attack 8 ms, decay 750 ms (PDF 484-485)
-        sta SID+5,y
-        lda #$68                ; hold level 6 of 15, release 300 ms
-        sta SID+6,y
         dex
         bpl -
         lda #$0f                ; no filter, full volume (PDF 487)
@@ -57,6 +53,7 @@ clock   lda latch
         sta $dc05
         lda #$11                ; load the latch, then run continuously
         sta $dc0e
+        lda $dc0d               ; drop a flag that the KERNAL timer left behind
 wait    lda $dc0d               ; a read clears the flag
         and #$01                ; timer A reached zero
         beq wait
@@ -72,8 +69,11 @@ voice   dec left,x
         cmp #GAP
         bne done
         ldy offset,x
-        lda #WAVE               ; gate off: the release starts
+        lda #WAVE               ; gate off
         sta SID+4,y
+        lda #0                  ; the fastest rates, or the next note starts late
+        sta SID+5,y
+        sta SID+6,y
 done    dex
         bpl voice
         rts
@@ -102,6 +102,10 @@ next    ldy place,x
         sta SID+1,y
         lda #WAVE|1             ; gate on: the attack starts
         sta SID+4,y
+        lda #$19                ; attack 8 ms, decay 750 ms (PDF 484-485)
+        sta SID+5,y
+        lda #$60                ; hold level 6 of 15
+        sta SID+6,y
         bne done                ; always
 ; <<< END EXAMPLE
 

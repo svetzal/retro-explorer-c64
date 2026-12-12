@@ -1,0 +1,37 @@
+# Settings for scripts/c64.py. Paths are relative to this folder.
+source = "main.asm"
+
+# The first target is the default. Copy each table from the target tables in
+# guidance/starter/toolchain.md. scripts/c64.py checks the ROMs against
+# firmware.json before launch, and checks the chips that VICE reports.
+[targets.c64-ntsc]
+model = "ntsc"                    # VICE -model: C64 NTSC
+video = "ntsc"
+vicii = "6567"
+sid = "6581"
+ram_kib = 64
+kernal = "kernal-901227-03.bin"
+basic = "basic-901226-01.bin"
+chargen = "chargen-901225-01.bin"
+
+[targets.c64-pal]
+model = "c64"                     # VICE -model: C64 PAL
+video = "pal"
+vicii = "6569"
+sid = "6581"
+ram_kib = 64
+kernal = "kernal-901227-03.bin"
+basic = "basic-901226-01.bin"
+chargen = "chargen-901225-01.bin"
+
+[check]
+checkpoint = "sample"
+hit = 450                         # 4.5 s: the scale that becomes louder
+cycle_limit = 15_000_000
+
+[variants.bright]
+defines = ["METHOD:=1"]
+
+# For comparison: the level changes only after the attack.
+[variants.sustain]
+defines = ["METHOD:=2"]

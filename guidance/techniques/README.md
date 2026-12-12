@@ -9,6 +9,7 @@ time. Each guide ends with its sources and open questions.
 | Read movement and fire together | [Read held keys](held-keys.md) | NTSC VICE window trial. The example checks the idle display. Physical keyboards need a separate trial. |
 | Move actors by single pixels | [Sprite motion](sprite-motion.md) | Three sprites in NTSC VICE. Rendered crossings and 31 timed intervals. Physical hardware remains untested. |
 | Draw eight enemies and ten shots with smooth movement | [Crowd rendering](crowd-rendering.md) | NTSC VICE checks for overlap, separation and timing. Arena Blaster checks pursuit and fire in level 2. |
+| Play soft and loud notes on one voice | [Note loudness](note-loudness.md) | NTSC and PAL VICE sound checks and an envelope trial on a C64 Ultimate. A control without preparation fails. No listening test yet. |
 | Play music on one SID or eight | [SID music](sid-music.md) | NTSC and PAL VICE checks for registers, note times and pitch on one SID. A register trial on a C64 Ultimate separated eight SIDs. No listening test yet. |
 
 ## How guides get here

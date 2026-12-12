@@ -7,7 +7,7 @@ CLOCKS = {"c64-ntsc": 1022700, "c64-pal": 985248}
 CHIPS = {"main": 1, "eight-in-ram": 8}  # VICE has one SID in this starter
 TICKS = 1600  # [check] hit
 BAR, GAP = 192, 6
-VOICES = ((0, 0x40, 0x68), (12, 0x10, 0x48), (-12, 0x10, 0x68))  # semitones, wave, sustain/release
+VOICES = ((0, 0x40, 0x60), (12, 0x10, 0x40), (-12, 0x10, 0x60))  # semitones, wave, sustain
 MIDI = {"G3": 55, "C4": 60, "D4": 62, "E4": 64, "F4": 65, "G4": 67, "A4": 69}
 BARS = (
     (("C4", 48), ("D4", 48), ("E4", 48), ("C4", 48)),
@@ -35,7 +35,7 @@ def chip_registers(chip, target):
         hertz = 440 * 2 ** ((note + semitones - 69) / 12)
         pitch = round(hertz * 2**24 / CLOCKS[target])
         registers[voice * 7 : voice * 7 + 7] = pitch.to_bytes(2, "little") + bytes(
-            (0, 8, wave | gate, 0x19, sustain)
+            (0, 8, wave | gate, 0x19 * gate, sustain * gate)
         )
     registers[24] = 15
     return bytes(registers)

@@ -100,6 +100,7 @@ is_ntsc ldx #size(ntsc)-1
         sta $dc05
         lda #$11
         sta $dc0e
+        lda $dc0d               ; drop a flag that the KERNAL timer left behind
 
 ; >>> EXAMPLE 2 of 2: reach every voice with one index register.
 ; offset = 32 * chip + 7 * voice. The largest voice register is $D4F4.
@@ -115,10 +116,6 @@ is_ntsc ldx #size(ntsc)-1
 -       ldy offset,x
         lda #$08                ; pulse width $800: a square wave
         sta SID+3,y
-        lda #$19                ; attack 8 ms, decay 750 ms
-        sta SID+5,y
-        lda sustain,x
-        sta SID+6,y
         dex
         bpl -
         lda #$0f                ; each chip has its own volume and filter
@@ -141,8 +138,11 @@ voice   dec left,x
         cmp #GAP
         bne done
         ldy offset,x
-        lda control,x              ; gate off
+        lda control,x           ; gate off
         sta SID+4,y
+        lda #0                  ; the fastest rates, or the next note starts late
+        sta SID+5,y
+        sta SID+6,y
 done    dex
         bpl voice
         rts
@@ -174,6 +174,10 @@ next    ldy place,x
         lda control,x
         ora #$01                ; gate on
         sta SID+4,y
+        lda #$19                ; attack 8 ms, decay 750 ms
+        sta SID+5,y
+        lda sustain,x
+        sta SID+6,y
         bne done                ; always
 
 moves   lda SID+$1b,x           ; oscillator 3 output (PDF 488)
@@ -197,7 +201,7 @@ control .for n = 0, n < 8, n += 1
         .byte $40,$10,$10       ; pulse tune, triangle octaves
         .endfor
 sustain .for n = 0, n < 8, n += 1
-        .byte $68,$48,$68
+        .byte $60,$40,$60
         .endfor
 transpose .for n = 0, n < 8, n += 1
         .byte 0,12,256-12

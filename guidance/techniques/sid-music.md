@@ -32,12 +32,18 @@ copy in RAM when you must change only some bits.
 
 1. Write the pitch.
 2. Write the waveform with the gate bit set. The attack starts.
-3. Before the next note, write the same waveform with the gate bit clear. The
-   release starts.
+3. Write the attack, decay and sustain of the note.
+4. Before the next note, write the same waveform with the gate bit clear. Then
+   write 0 to registers 5 and 6 of the voice.
 
 Keep the waveform when you clear the gate. The envelope makes the voice silent
-(PRG, PDF 482 and 483). The examples release each note 60 ms before the next
-one. This interval is our choice.
+(PRG, PDF 482 and 483). The examples do step 4 60 ms before the next note.
+
+**Open the gate only while the rates are 0.** If a slow rate was active, the next
+attack can start about 33 ms late. The first version of the SID tune did this. In
+VICE, its notes sounded about 32 ms after the gate opened. The sound check now
+fails that version. [Note loudness](note-loudness.md#know-the-rate-counter)
+explains the cause.
 
 ## Calculate the pitch from the clock
 
@@ -69,22 +75,28 @@ Use `SEI` again after the last KERNAL call. Without it, a quarter note of 48
 ticks was 49 to 62 ticks in PAL VICE 3.10. The sound check of the multi SID
 example fails when you remove that `SEI`.
 
+**Read `$DC0D` one time after you start the timer.** The KERNAL timer can leave a
+flag there, and the player then takes it as the first tick. Without this read,
+the sound check of the multi SID example failed in 2 of 8 NTSC runs.
+
 ## Plan for expression
 
-These facts limit how a SID can follow the touch of a pianist:
+A voice has no volume register. Use a timed strike to give each note its own
+loudness. [Note loudness](note-loudness.md) gives the method.
 
-- A voice has no volume register. The sustain level sets its loudness while the
-  gate is on, in 16 linear steps (PRG, PDF 484).
-- The attack always rises to the full level (PRG, PDF 484). Thus a quiet note
-  still starts with a full peak, unless the gate closes first.
+These facts limit the other ways:
+
+- The sustain level has 16 steps, but the attack always rises to the full level
+  (PRG, PDF 484). Thus a quiet note still starts with a full peak.
 - The volume register has 16 steps, but it changes all three voices of the chip
   (PRG, PDF 487).
 - The filter is also shared. Each voice can go through it or around it (PRG,
   PDF 486).
 
 With eight chips, a program has eight volumes and eight filters. One possible
-plan gives each note its own chip. Then the note has its own volume and filter,
-but only eight notes can sound. This is a proposal. Nobody has tested it.
+plan gives each note two voices: a mellow one and a bright one. Two strikes then
+set the loudness and the colour of 12 notes. This is a proposal. Nobody has
+tested it.
 
 ## Set up eight SIDs on a C64 Ultimate
 
@@ -182,5 +194,5 @@ These are register results. They do not show how the music sounds.
 - **Differences between a 6581, an 8580 and an UltiSID.** The filter and the
   envelope can differ. The examples do not use the filter. Compare recordings of
   the same notes before you design an instrument.
-- **Fast repeated notes.** The examples allow 60 ms of release. Measure shorter
-  intervals before you play a piano score with fast repeats.
+- **Fast repeated notes.** A voice needs about 40 ms of preparation. Use another
+  voice for a fast repeat. Nobody has tested this with a piano score.

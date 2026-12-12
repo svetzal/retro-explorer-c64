@@ -48,7 +48,7 @@ def verify_state(state, target, variant):
         gate = TICKS - 1 < release
         value = pitch(name, target)
         expected[voice * 7 : voice * 7 + 7] = (
-            value & 255, value >> 8, 0, 8, CONTROL[variant] | gate, 0x19, 0x68,
+            value & 255, value >> 8, 0, 8, CONTROL[variant] | gate, 0x19 * gate, 0x60 * gate,
         )  # fmt: skip
     expected[24] = 15
     actual = state.io[0x400:0x419]
@@ -109,6 +109,10 @@ def verify_sound(sound, target, variant):
         )
         part = samples[first:last] - samples[first:last].mean()
         assert part.std() > 100, f"{name} is silent"
+        # The attack takes 8 ms, so 12 ms after the gate opens the note must be at full strength.
+        gate = len(samples) - round((TICKS - 1 - start) * sound.rate / 100)
+        early = samples[gate + sound.rate * 12 // 1000 : gate + sound.rate * 28 // 1000]
+        assert early.std() > 0.7 * part.std(), f"{name} starts late"
         worst = max(worst, abs(1200 * math.log2(loudest(part, sound.rate) / hertz(name))))
     assert worst < 5, f"a note is {worst:.1f} cents out of tune"
     return f"{len(events)} gate changes within {late} cycles; first bar within {worst:.1f} cents"

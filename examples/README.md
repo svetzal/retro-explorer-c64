@@ -32,6 +32,7 @@ Each example README gives the commands for that example.
 | Move three sprites over a fixed arena | [Sprite motion](sprite-motion/README.md) | C64 NTSC | Diagonal pixel movement, a ninth-bit crossing and a timing check. |
 | Draw eight overlapping grunts | [Crowd rendering](crowd-rendering/README.md) | C64 NTSC | Character graphics with sprite actors, overlap checks and update timing. |
 | Play a tune on one SID | [SID tune](sid-tune/README.md) | C64 NTSC, C64 PAL | Three voices, a 10 ms tick and three waveforms. Register, note timing and pitch checks. |
+| Play soft and loud notes | [Note loudness](note-loudness/README.md) | C64 NTSC, C64 PAL, C64 Ultimate trial | A timed strike for each note, with a brightness variant and the usual method for comparison. Sound check of eight levels. |
 | Play voices on eight SIDs | [Multi SID](multi-sid/README.md) | C64 NTSC, C64 PAL, C64 Ultimate trial | A count of the separate chips and 24 voices. VICE checks one chip and the register layout of eight. |
 
 A result on one emulator configuration does not establish another model or
